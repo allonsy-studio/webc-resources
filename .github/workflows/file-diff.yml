@@ -1,0 +1,74 @@
+name: File diff
+
+on:
+  pull_request:
+
+concurrency:
+  group: file-diff-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write # post and update the sticky comments
+
+jobs:
+  file-diff:
+    name: File diff
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check out the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+          persist-credentials: false
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Use Node 26
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 26
+          cache: yarn
+
+      # docs:build compiles the packages first, then builds the preview site.
+      - name: Build the pull request
+        run: yarn install --immutable && yarn docs:build
+
+      - name: Build the base branch
+        working-directory: base
+        run: yarn install --immutable && yarn docs:build
+
+      - name: Compare component output
+        uses: allonsy-studio/actions-file-diff@f09c525023a6ce60e680a9513a51885ea88aae12 # v0.3.0
+        with:
+          head-path: ${{ github.workspace }}
+          base-path: ${{ github.workspace }}/base
+          comment-header: "## Component output"
+          build-dir: packages
+          file-glob-pattern: |
+            packages/*/components/**
+            packages/*/layouts/**
+            packages/*/fallback/**
+            packages/*/css/**
+
+      - name: Compare the preview site
+        uses: allonsy-studio/actions-file-diff@f09c525023a6ce60e680a9513a51885ea88aae12 # v0.3.0
+        with:
+          head-path: ${{ github.workspace }}
+          base-path: ${{ github.workspace }}/base
+          comment-header: "## Preview site"
+          build-dir: _site
+          main-file: index.html
+          read-package-json: "false"
+          file-glob-pattern: preview/_site/**
+          # WebC ids and inline source maps change on every build.
+          ignore-patterns: |
+            (?<=-webc-)[A-Za-z0-9_-]{5}
+            sourceMappingURL=data:application/json;base64,[A-Za-z0-9+/=]+
