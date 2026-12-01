@@ -53,7 +53,7 @@ jobs:
         run: yarn install --immutable && yarn docs:build
 
       - name: Compare component output
-        uses: allonsy-studio/actions-file-diff@a1c3f2c8d07cb341a69c7c37ca2bed2fb12e665f # v0.4.0
+        uses: allonsy-studio/actions-file-diff@3b8f98cf2a3ac5697b123d4ab36cfc307bea5b4e # v0.5.0
         with:
           head-path: ${{ github.workspace }}
           base-path: ${{ github.workspace }}/base
@@ -68,7 +68,7 @@ jobs:
           report-path: file-diff/components
 
       - name: Compare the preview site
-        uses: allonsy-studio/actions-file-diff@a1c3f2c8d07cb341a69c7c37ca2bed2fb12e665f # v0.4.0
+        uses: allonsy-studio/actions-file-diff@3b8f98cf2a3ac5697b123d4ab36cfc307bea5b4e # v0.5.0
         with:
           head-path: ${{ github.workspace }}
           base-path: ${{ github.workspace }}/base
