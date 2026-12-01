@@ -73,9 +73,9 @@ For the npm badges in the footer, add `npmRelease` & `badgeColor` to the site da
 
 | Component | Locked | What it does |
 | --- | --- | --- |
-| `oss-bar` | Yes | The ink banner, in the `banner` hook before the header: "Brought to you by" & the live-text wordmark, Yellowtail "Allons-y" with the magenta dash & "Studio" in caps, in a named `aside` |
+| `oss-bar` | Yes | The ink banner, in the `banner` hook before the header: the studio's "Brought to you by" lockup, linked to the studio & cropped so it stays readable on a phone |
 | `oss-cta` | Yes | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio name signed in Yellowtail. The only place Allons-y Studio's contact address appears |
-| `oss-credit` | Yes | The footer credit, in the `credit` hook: "Built & maintained by Allons-y Studio" & the "Allons-y!" sign-off in Yellowtail, in the footer's colors |
+| `oss-credit` | Yes | The footer credit, in the `credit` hook: the studio's footer lockup (mark, "Brought to you by", & wordmark), linked to the studio, light or dark by the page's scheme |
 | `oss-head` | No | The `head` hook: the Instrument Sans & PT Mono preloads & the self-hosted `@font-face` rules, with a fallback matched to each font's metrics |
 
 The Allons-y Studio mark is inlined into `oss-cta`, marked decorative, when the package is packed, from the org's `.github` repository, so the package exports no asset folder for it. A packed install needs network access once, at pack time; set `OSS_ASSETS` to a local checkout's `assets` folder to pack offline.
@@ -104,7 +104,7 @@ The values follow the Allons-y Studio design system: ink, slate, latte, cream, &
 | `norn-sidebar-layout > div > article > h1` | A docs or package title in the mono face, under a short bar in the accent |
 | `norn-footer > footer` | A raised footer, led by the project name in the mono face |
 
-Yellowtail is kept for the wordmark & the sign-off, & for the studio name `oss-cta` signs. The call to action is a raised panel with yellow as its one accent.
+Yellowtail is kept for the studio name `oss-cta` signs. The call to action is a raised panel with yellow as its one accent.
 
 The plugin also sets the theme color, `#33394e`, & `og:locale`, `en_US`, as prop defaults under the project's mapping.
 
@@ -133,7 +133,7 @@ A project component named `oss-bar.webc`, `oss-cta.webc`, or `oss-credit.webc` c
 - **Icons come from `norn-icon`.** The Docs link carries a book, the hero facts a check, & a docs page may name a sidebar icon. Footer links & card badges have none, & `features[].icon` is not in the schema.
 - **Conduct & security links** use the project's own `CODE_OF_CONDUCT.md` & `SECURITY.md` when it keeps them, & show Allons-y Studio's only when the OSS site layer is on.
 - **The workspaces sidebar** is labeled "Packages", not "Documentation".
-- **The banner & the credit** are live text; the call to action's mark is an inline SVG, not an image file.
+- **The banner, the credit, & the call to action's mark** are the studio's own artwork, inlined as SVG from the org's assets at a pinned commit, not image files.
 
 ## License
 

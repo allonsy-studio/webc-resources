@@ -166,11 +166,14 @@ test("the package ships the four OSS components, and no page body or generic chr
 	assert.deepEqual(components, ["oss-bar", "oss-credit", "oss-cta", "oss-head"]);
 });
 
-test("the call to action inlines the decorative mark, and the banner and credit are live text", () => {
+test("each OSS component inlines its SVGs with an accessible name or a decorative mark", () => {
 	const read = (name) => fs.readFileSync(path.join(COMPONENTS, `${name}.webc`), "utf8");
+	const label = 'role="img" aria-label="Brought to you by Allons-y Studio"';
+	assert.equal((read("oss-bar").match(new RegExp(`<svg ${label}`, "g")) ?? []).length, 1);
+	assert.equal((read("oss-credit").match(new RegExp(`<svg ${label}`, "g")) ?? []).length, 1, "one lockup that follows the scheme");
+	assert.ok(/style="fill:light-dark\(#EFEBDF,#33394E\);stroke:light-dark\(#33394E,#FBF9F3\)"/.test(read("oss-credit")), "its paint reads the scheme");
 	assert.equal((read("oss-cta").match(/<svg aria-hidden="true" width="72" height="72"/g) ?? []).length, 1);
-	assert.ok(!/<svg[^>]*>\s*<\/svg>/.test(read("oss-cta")), "no empty placeholder");
-	for (const name of ["oss-bar", "oss-credit"]) assert.ok(!read(name).includes("<svg") && read(name).includes(">Allons"), name);
+	for (const name of ["oss-bar", "oss-cta", "oss-credit"]) assert.ok(!/<svg[^>]*>\s*<\/svg>/.test(read(name)), `${name} has no empty placeholder`);
 });
 
 test("the Allons-y Studio contact address lives only in oss-cta, and no component carries an HTML comment", () => {
