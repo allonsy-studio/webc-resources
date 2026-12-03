@@ -240,13 +240,12 @@ describe("landing fixture in a browser", () => {
 		}
 	});
 
-	test("the banner stays in the viewport on a phone, with the wordmark in Yellowtail", async () => {
-		for (const width of [1280, 320]) {
+	test("the banner lockup stays readable: full size on a wide screen, scaled to fit on a phone", async () => {
+		for (const [width, expected] of [[1280, 500], [375, 375]]) {
 			const page = await browser.newPage({ viewport: { width, height: 800 } });
 			await page.goto(`${server.url}/`);
-			const box = await page.locator("oss-bar p").boundingBox();
-			assert.ok(box.width <= width, `${width}px wide viewport: ${box.width}`);
-			assert.match(await page.$eval("oss-bar > aside > p > a > span:first-child", (element) => getComputedStyle(element).fontFamily), /^"?Yellowtail/);
+			const box = await page.locator("oss-bar svg").boundingBox();
+			assert.ok(Math.abs(box.width - expected) < 1, `${width}px wide viewport: ${box.width}`);
 			await page.close();
 		}
 	});
@@ -274,7 +273,7 @@ describe("landing fixture in a browser", () => {
 		page.on("response", (response) => response.url().endsWith(".woff2") && fonts.push([path.basename(response.url()), response.status()]));
 		await page.goto(`${server.url}/`);
 		await page.evaluate(() => document.fonts.ready);
-		assert.deepEqual(fonts.sort(), [["instrument-sans-var.woff2", 200], ["pt-mono.woff2", 200], ["yellowtail.woff2", 200]], "the body face, the mono face, and the signature face of the wordmark and the sign-off");
+		assert.deepEqual(fonts.sort(), [["instrument-sans-var.woff2", 200], ["pt-mono.woff2", 200], ["yellowtail.woff2", 200]], "the body face, the mono face, and the signature face the call to action signs with");
 		const groups = await page.evaluate(() => [...CSS.highlights.keys()]);
 		for (const group of ["tok-comment", "tok-function", "tok-keyword", "tok-punctuation", "tok-string"]) assert.ok(groups.includes(group), group);
 		await page.close();
@@ -306,17 +305,31 @@ describe("landing fixture in a browser", () => {
 		}
 	});
 
-	test("the sign-off follows the scheme the page uses, even when CSS overrides the visitor's", async () => {
+	/** The paint of the credit's circle, which is a light fill in a light scheme and a dark one in a dark scheme. */
+	const circle = (page) => page.$eval("oss-credit svg circle[style]", (element) => [getComputedStyle(element).fill, getComputedStyle(element).stroke]);
+
+	test("the credit follows the scheme the page uses, even when CSS overrides the visitor's", async () => {
 		const colors = {};
 		for (const [forced, visitor] of [["light", "dark"], ["dark", "light"]]) {
 			const context = await browser.newContext({ colorScheme: visitor });
 			const page = await context.newPage();
 			await page.goto(`${server.url}/`);
 			await page.addStyleTag({ content: `html { color-scheme: ${forced}; }` });
-			colors[forced] = await page.$eval("oss-credit > p:last-child", (element) => getComputedStyle(element).color);
+			colors[forced] = await circle(page);
 			await context.close();
 		}
-		assert.equal(colors.light, "rgb(51, 57, 78)", "ink, light forced over a dark preference");
-		assert.equal(colors.dark, "rgb(251, 249, 243)", "paper, dark forced over a light preference");
+		assert.deepEqual(colors.light, ["rgb(239, 235, 223)", "rgb(51, 57, 78)"], "light forced over a dark preference");
+		assert.deepEqual(colors.dark, ["rgb(51, 57, 78)", "rgb(251, 249, 243)"], "dark forced over a light preference");
+	});
+
+	test("the credit shows the dark lockup under a dark scheme and the light one otherwise, and holds one SVG", async () => {
+		for (const [colorScheme, fill] of [["light", "rgb(239, 235, 223)"], ["dark", "rgb(51, 57, 78)"]]) {
+			const context = await browser.newContext({ colorScheme });
+			const page = await context.newPage();
+			await page.goto(`${server.url}/`);
+			assert.equal(await page.locator("oss-credit svg").count(), 1);
+			assert.equal((await circle(page))[0], fill, colorScheme);
+			await context.close();
+		}
 	});
 });

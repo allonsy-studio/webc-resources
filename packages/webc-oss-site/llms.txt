@@ -51,17 +51,13 @@ A self-contained element: a link, a code block, a lockup.
 
 Tag: `<oss-bar>`.
 
-OSS banner, shown before the page's header: "Brought to you by" and the Allons-y Studio wordmark, live text on ink. Locked: it takes no props or slots. The wordmark sets "Allons-y" in Yellowtail with the magenta dash, then "Studio" in uppercase caps, and links to the studio. It fits on one line down to a 320px screen, grows with the text size, and wraps when it runs out of room.
-
-Global tokens it reads: `--norn-font-size-s`, `--norn-space-2xs`, `--norn-space-xs`, `--norn-space-m`.
+OSS banner, shown before the page's header. Locked: it takes no props or slots. The SVG is inlined from the org's assets by `scripts/inline-svg.js`, cropped to the lockup. It shows at full size from 31.25rem up and scales down below that, so the text stays readable on a phone and grows with the text size.
 
 #### oss-credit
 
 Tag: `<oss-credit>`.
 
-OSS credit for the footer's last column: "Built & maintained by Allons-y Studio", linked to the studio, over the "Allons-y!" sign-off in Yellowtail. Locked: it takes no props or slots. Live text in the footer's colors, so it follows the page's color scheme.
-
-Global tokens it reads: `--norn-text-base`, `--norn-font-size-xl`, `--norn-space-2xs`.
+OSS credit lockup for the footer, light or dark by the scheme the page uses. Locked: it takes no props or slots. One SVG, inlined from the org's light and dark assets by `scripts/inline-svg.js` and cropped to the art. The two assets differ only in paint, so the script merges them: each changed `fill` and `stroke` reads `light-dark(light, dark)`, which follows the page's `color-scheme`, set by the visitor's preference or by CSS.
 
 ### Document components
 
