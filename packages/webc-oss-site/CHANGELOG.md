@@ -1,5 +1,11 @@
 # @allons-y/webc-oss-site
 
+## 0.1.0-beta.6
+
+### Patch Changes
+
+-   `oss-bar` and `oss-credit` show the studio's own artwork again, in place of live text: the banner's "Brought to you by" lockup, and the footer lockup with the mark, which follows the page's color scheme. (📝 [#38](https://github.com/allonsy-studio/webc-resources/pull/38)) — thanks [@castastrophe](https://github.com/castastrophe)!
+
 ## 0.1.0-beta.5
 
 ### Minor Changes
