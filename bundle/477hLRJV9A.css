@@ -1,27 +1,19 @@
 @layer norn.oss {
 		oss-credit {
-			display: grid;
-			justify-items: end;
-			align-content: start;
-			gap: var(--norn-space-2xs, 0.25rem);
-			text-align: end;
+			display: block;
+			max-inline-size: min(100%, 13.75rem);
 
-			& > p {
-				margin: 0;
+			& a {
+				display: block;
+				inline-size: fit-content;
+				max-inline-size: 100%;
+				margin-inline-start: auto;
 			}
 
-			/* The studio signs off in its script face. */
-			& > p:last-child {
-				color: var(--norn-text-base, light-dark(#16181d, #eceef3));
-				font-family: "Yellowtail", "Yellowtail Fallback", cursive;
-				font-size: var(--norn-font-size-xl, 1.5rem);
-				line-height: 1.15;
-			}
-
-			/* In a narrow footer the columns stack at the start edge, and the credit lines up with them. */
-			@container (max-width: 40rem) {
-				justify-items: start;
-				text-align: start;
+			& svg {
+				display: block;
+				max-inline-size: 100%;
+				block-size: auto;
 			}
 		}
 	}
