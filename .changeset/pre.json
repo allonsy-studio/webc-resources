@@ -14,6 +14,7 @@
   "changesets": [
     "code-sample-first-beta",
     "code-text-tokens",
+    "footer-link-icons",
     "llms-txt",
     "loud-impalas-shake",
     "node-24",

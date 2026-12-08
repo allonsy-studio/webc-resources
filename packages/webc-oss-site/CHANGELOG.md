@@ -1,5 +1,11 @@
 # @allons-y/webc-oss-site
 
+## 0.1.0-beta.7
+
+### Minor Changes
+
+-   Show an icon beside each footer link. `norn-base` renders a footer link's `icon` as a `norn-icon`, `norn-icon` adds `github`, `npm`, `history`, `bug`, `pull-request`, `heart`, & `shield`, & `ossProps` sets one on every Project & Help link. (📝 [#45](https://github.com/allonsy-studio/webc-resources/pull/45)) — thanks [@castastrophe](https://github.com/castastrophe)!
+
 ## 0.1.0-beta.6
 
 ### Patch Changes
