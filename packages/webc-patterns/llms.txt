@@ -729,10 +729,11 @@ Global tokens it reads: `--norn-ui-border-radius`, `--norn-ui-focus-width`, `--n
 
 Layout: front matter `layout: norn-landing.webc`.
 
-A project's landing page: the hero with the usage or install sample, then the install, features, and packages sections. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. Samples are `norn-code-block`s: highlighted with `@allons-y/webc-code-sample`, and plain `<pre><code>` without it. Its texts ("Get started", "View on GitHub", "Free & open source", "License: {license}", "Node {node}", and the section headings) come from `componentStrings` under `norn-landing`, then English.
+A project's landing page: the hero, with an optional image beside its text and the usage or install sample, then the install, features, and packages sections. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. Samples are `norn-code-block`s: highlighted with `@allons-y/webc-code-sample`, and plain `<pre><code>` without it. Its texts ("Get started", "View on GitHub", "Free & open source", "License: {license}", "Node {node}", and the section headings) come from `componentStrings` under `norn-landing`, then English.
 
 Props:
 
+- `image` ({ src: string, alt?: string, width?: number, height?: number }, optional): An image in the hero, such as the project's mascot: above the headline when narrow, beside the text when wide. Decorative unless it has an `alt`.
 - `lede` (string, optional): The hero paragraph. Falls back to the description.
 - `repo` (string, optional): The repository's URL.
 - `license` (string, optional): The license name, for the hero's facts.
@@ -745,6 +746,8 @@ Props:
 Slots:
 
 - `default`: The page body, after the sections: Markdown or WebC, compiled once. A page with no body renders no section.
+
+Global tokens it reads: `--norn-space-xl`.
 
 #### norn-workspace
 

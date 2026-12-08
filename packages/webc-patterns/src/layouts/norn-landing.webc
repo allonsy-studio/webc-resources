@@ -11,6 +11,7 @@ nornCompiled: true
  */
 --->
 <norn-hero>
+	<img webc:if="$data.norn.image?.src" data-norn-hero-image :src="$data.norn.image.src" :alt="$data.norn.image.alt || ''" :width="$data.norn.image.width" :height="$data.norn.image.height" />
 	<h1 webc:if="$data.norn.name">
 		<span @text="$data.norn.name"></span>
 		<span webc:if="$data.norn.tagline" @text="$data.norn.tagline"></span>
@@ -71,3 +72,45 @@ nornCompiled: true
 		><template webc:else webc:nokeep @raw="$data.content"></template
 	></norn-rich-text>
 </section>
+<style>
+	@layer norn.layout {
+		/* The hero image: above the headline when narrow, beside the hero's text from 52rem, with the sample across the full width under both. */
+		norn-hero > header > img[data-norn-hero-image] {
+			display: block;
+			justify-self: start;
+			inline-size: min(100%, 10rem);
+			block-size: auto;
+		}
+
+		@media (width >= 52rem) {
+			norn-hero:has(> header > img[data-norn-hero-image]) > header {
+				grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem);
+				column-gap: var(--norn-space-xl, t('space.xl'));
+
+				& > * {
+					grid-column: 1;
+				}
+
+				& > img[data-norn-hero-image] {
+					grid-column: 2;
+					grid-row: 1 / span 4;
+					align-self: center;
+					justify-self: center;
+					inline-size: 100%;
+				}
+
+				& > norn-code-block,
+				&::before,
+				&::after {
+					grid-column: 1 / -1;
+				}
+			}
+		}
+
+		@media print {
+			norn-hero > header > img[data-norn-hero-image] {
+				display: none;
+			}
+		}
+	}
+</style>

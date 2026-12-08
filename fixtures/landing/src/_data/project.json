@@ -1,4 +1,5 @@
 {
+	"heroImage": { "src": "logo.svg", "width": 120, "height": 120 },
 	"lede": "A fixture landing site that exercises every section of the OSS site page bodies.",
 	"install": "npm install @allons-y/fixture-landing",
 	"usage": {

@@ -40,6 +40,7 @@ describe("landing fixture with the OSS site layer", () => {
 		const chips = [...between(hero, "<norn-fact-list>", "</norn-fact-list>").matchAll(/<li>([\s\S]*?)<\/li>/g)].map((match) => match[1].replace(/<norn-icon>[\s\S]*?<\/norn-icon>|<\/?span>/g, "").trim());
 		assert.deepEqual(chips, ["Free &amp; open source", "License: MPL-2.0", "Node 22+"]);
 		assert.ok(hero.includes('<norn-code-block id="usage">') && hero.includes("<figcaption>example.js</figcaption>"));
+		assert.match(hero, /<header>\s*<img data-norn-hero-image src="\/assets\/img\/logo\.svg" alt width="120" height="120">\s*<h1>/, "the hero image leads the hero, decorative without an alt");
 	});
 
 	test("the install, features, and packages sections follow, each under its own heading", () => {

@@ -232,7 +232,7 @@ test("real components: norn-code-block's code and language, norn-icon's required
 
 test("real layouts: norn-landing leaves norn-base's props to it, and renders its body", () => {
 	const landing = analyzeFile(source("webc-patterns", "src", "layouts", "norn-landing.webc"));
-	assert.deepEqual(names(landing).sort(), ["features", "install", "lede", "license", "node", "packages", "repo", "usage"]);
+	assert.deepEqual(names(landing).sort(), ["features", "image", "install", "lede", "license", "node", "packages", "repo", "usage"]);
 	assert.deepEqual(landing.inherited.sort(), ["description", "name", "tagline"]);
 	assert.deepEqual(landing.slots.map(({ name }) => name), ["default"]);
 	const docs = analyzeFile(source("webc-patterns", "src", "layouts", "norn-docs.webc"));

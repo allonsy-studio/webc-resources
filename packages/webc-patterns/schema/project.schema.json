@@ -96,6 +96,34 @@
 			"description": "A 180px png in content/assets/img/ for home screens. Optional.",
 			"type": "string"
 		},
+		"heroImage": {
+			"description": "An image in the landing hero, such as the project's mascot: a file in content/assets/img/. Decorative unless it has an alt. Optional.",
+			"type": "object",
+			"required": [
+				"src"
+			],
+			"additionalProperties": false,
+			"properties": {
+				"src": {
+					"type": "string",
+					"description": "A file in content/assets/img/."
+				},
+				"alt": {
+					"type": "string",
+					"description": "Text for an image that carries meaning. Leave it out for a decorative one."
+				},
+				"width": {
+					"type": "number",
+					"minimum": 1,
+					"description": "The image's width in pixels, to reserve its space."
+				},
+				"height": {
+					"type": "number",
+					"minimum": 1,
+					"description": "The image's height in pixels, to reserve its space."
+				}
+			}
+		},
 		"url": {
 			"description": "The site's URL. Without it, buildSite builds one from its `host` option and the repository name, or leaves it empty.",
 			"type": "string"
