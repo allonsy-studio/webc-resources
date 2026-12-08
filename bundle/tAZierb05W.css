@@ -38,6 +38,7 @@
 			& [data-fill] {
 				fill: currentcolor;
 				stroke: none;
+				fill-rule: evenodd;
 			}
 
 			&:dir(rtl) [data-mirror] {
@@ -46,43 +47,54 @@
 		}
 	}
 @layer norn.components {
-		norn-fact-list {
+		norn-breadcrumbs {
 			display: block;
+			font-size: var(--norn-font-size-s, 0.875rem);
 
-			& ul {
+			& nav > [data-label] {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			& nav > ol {
 				display: flex;
 				flex-wrap: wrap;
-				gap: var(--norn-space-xs, 0.5rem) var(--norn-space-m, 1.25rem);
+				align-items: center;
+				gap: var(--norn-space-2xs, 0.25rem) var(--norn-space-xs, 0.5rem);
 				margin: 0;
 				padding: 0;
 				list-style: none;
-				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
-				font-size: var(--norn-font-size-s, 0.875rem);
-
-				&[data-gap="s"] {
-					row-gap: var(--norn-space-s, 0.75rem);
-				}
-
-				&[data-gap="m"] {
-					row-gap: var(--norn-space-m, 1.25rem);
-				}
-
-				&[data-gap="l"] {
-					row-gap: var(--norn-space-l, 2rem);
-				}
 			}
 
-			& li {
+			& nav > ol > li {
 				display: inline-flex;
 				align-items: center;
-				gap: var(--norn-space-2xs, 0.25rem);
-				max-inline-size: 100%;
-				line-height: 1.5;
-				overflow-wrap: anywhere;
+				gap: var(--norn-space-xs, 0.5rem);
 			}
 
-			& norn-icon {
-				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+			& nav > ol > li > norn-icon {
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+			}
+
+			/* The links are quiet until the pointer or focus is on one. */
+			& nav > ol > li > a {
+				padding-block: var(--norn-space-2xs, 0.25rem);
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				text-decoration: none;
+
+				&:is(:hover, :focus-visible) {
+					color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+					text-decoration: underline;
+				}
+
+				&[aria-current="page"] {
+					color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+					text-decoration: none;
+				}
 			}
 		}
 	}

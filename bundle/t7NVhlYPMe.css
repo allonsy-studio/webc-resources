@@ -38,6 +38,7 @@
 			& [data-fill] {
 				fill: currentcolor;
 				stroke: none;
+				fill-rule: evenodd;
 			}
 
 			&:dir(rtl) [data-mirror] {
@@ -275,6 +276,146 @@
 
 				& pre {
 					white-space: pre-wrap;
+				}
+			}
+		}
+	}
+@layer norn.components {
+		norn-code-tabs {
+			display: block;
+
+			& > div {
+				display: grid;
+				gap: var(--norn-space-s, 0.75rem);
+			}
+
+			& > div > [role="tablist"] {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--norn-space-xs, 0.5rem);
+				border-block-end: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+			}
+
+			& > div > [role="tablist"] > [role="tab"] {
+				--_state: 0%;
+				box-sizing: border-box;
+				min-block-size: var(--norn-ui-control-height, 2.25rem);
+				margin-block-end: -1px;
+				padding: 0 var(--norn-space-s, 0.75rem);
+				border: 0;
+				border-block-end: 2px solid transparent;
+				border-start-start-radius: var(--norn-ui-radius-s, 4px);
+				border-start-end-radius: var(--norn-ui-radius-s, 4px);
+				background-color: color-mix(in oklab, currentcolor var(--_state), transparent);
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font: inherit;
+				font-size: var(--norn-font-size-s, 0.875rem);
+				overflow-wrap: anywhere;
+				cursor: pointer;
+
+				&:hover {
+					--_state: var(--norn-ui-state-hover, 8%);
+					color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+				}
+
+				&:active {
+					--_state: var(--norn-ui-state-press, 12%);
+				}
+
+				/* The ring sits inside the tab, clear of the underline. */
+				&:focus-visible {
+					outline-offset: calc(-1 * var(--norn-ui-focus-offset, 2px));
+				}
+
+				&[aria-selected="true"] {
+					border-block-end-color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+					color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+					font-weight: 600;
+				}
+			}
+
+			& > div > [role="tabpanel"][hidden] {
+				display: none;
+			}
+
+			/* The tab names the sample, so the caption would repeat it. */
+			& > div > [role="tabpanel"] figcaption {
+				display: none;
+			}
+
+			& > div > [role="tabpanel"] figure:has(> figcaption) {
+				row-gap: 0;
+			}
+
+			@media (pointer: coarse) {
+				& > div > [role="tablist"] > [role="tab"] {
+					min-block-size: 2.75rem;
+				}
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				& > div > [role="tablist"] > [role="tab"] {
+					transition: background-color var(--norn-ui-motion-duration, 150ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+				}
+			}
+
+			/* One underline slides to the selected tab: the start edge leads and the end edge trails. Without anchor positioning, or with less motion, the selected tab draws its own. */
+			@media (prefers-reduced-motion: no-preference) {
+				@supports (anchor-name: --a) {
+					anchor-scope: --norn-tab;
+
+					& > div > [role="tablist"] {
+						position: relative;
+					}
+
+					& > div > [role="tablist"]::after {
+						content: "";
+						position: absolute;
+						position-anchor: --norn-tab;
+						inset-block-end: anchor(end);
+						inset-inline: anchor(start) anchor(end);
+						block-size: 2px;
+						background-color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+						transition: inset-inline-start var(--norn-ui-motion-slide, 200ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1)),
+							inset-inline-end var(--norn-ui-motion-slide, 200ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1)) var(--norn-ui-motion-trail, 90ms);
+					}
+
+					& > div > [role="tablist"]:not(:has([aria-selected="true"]))::after {
+						display: none;
+					}
+
+					& > div > [role="tablist"] > [role="tab"][aria-selected="true"] {
+						border-block-end-color: transparent;
+						anchor-name: --norn-tab;
+					}
+				}
+			}
+
+			/* A clear border would be drawn in the text color, so only the selected tab has one. */
+			@media (forced-colors: active) {
+				& > div > [role="tablist"] > [role="tab"] {
+					border-block-end-width: 0;
+					padding-block-end: 2px;
+				}
+
+				& > div > [role="tablist"] > [role="tab"][aria-selected="true"] {
+					border-block-end-width: 2px;
+					border-block-end-color: Highlight;
+					padding-block-end: 0;
+				}
+
+				& > div > [role="tablist"]::after {
+					display: none;
+				}
+			}
+
+			@media print {
+				& > div > [role="tablist"] {
+					display: none;
+				}
+
+				& > div > [role="tabpanel"][hidden] {
+					display: block;
 				}
 			}
 		}

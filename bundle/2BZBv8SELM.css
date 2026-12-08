@@ -68,6 +68,7 @@
 			& [data-fill] {
 				fill: currentcolor;
 				stroke: none;
+				fill-rule: evenodd;
 			}
 
 			&:dir(rtl) [data-mirror] {
