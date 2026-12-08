@@ -170,14 +170,15 @@ function readLoop(value) {
 	return { names, content: content ?? "" };
 }
 
-/** Every element of a parse5 tree in document order, with the loop names in scope and whether it sits in another component's children. */
+/** Every element of a parse5 tree in document order, with the loop names in scope and whether it sits in another component's children. A `webc:root` element is the host, not another component. */
 function* elements(node, locals = new Set(), nested = false) {
 	for (const child of [...(node.childNodes ?? []), ...(node.content?.childNodes ?? [])]) {
 		if (!child.tagName) continue;
 		const loop = child.attrs.find(({ name }) => name === "webc:for");
 		const scope = loop ? new Set([...locals, ...readLoop(loop.value).names]) : locals;
 		yield { element: child, locals: scope, nested };
-		yield* elements(child, scope, nested || (child.tagName.includes("-") && child.tagName !== "webc-null"));
+		const host = child.attrs.some(({ name }) => name === "webc:root");
+		yield* elements(child, scope, nested || (child.tagName.includes("-") && child.tagName !== "webc-null" && !host));
 	}
 }
 

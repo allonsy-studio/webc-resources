@@ -10,15 +10,23 @@ export default {
 	component: "oss-cta",
 	argTypes: {
 		level: { description: "The heading level, to fit the page outline. Any other value gives the default." },
+		variant: { description: "Flipped swaps the panel's scheme: navy on a light page, cream on a dark one. Any other value gives the default panel." },
+		eyebrow: { description: 'The line over the heading, signed in Yellowtail, as one element, such as `<p slot="eyebrow">Allons-y Studio</p>`. Falls back to "Allons-y Studio".' },
+		heading: { description: "The heading's text, as one element, such as `<span slot=\"heading\">Work with us</span>`. The level setting picks the heading element around it. Falls back to the studio's call to action." },
+		body: { description: 'The text under the heading, as one element, such as `<p slot="body">…</p>`. Falls back to the studio\'s one-line pitch.' },
+		actions: { description: 'The links, as list items in one `<template slot="actions" webc:nokeep>`, usually `norn-link-button`s. Falls back to the discovery call and the studio\'s email.' },
 	},
 	parameters: {
 		docs: {
 			description: {
 				component:
-					"OSS call to action, at the foot of the page. Locked: its copy and actions are fixed, and it takes no slots. The one setting is the heading level. Closes the page body, above the footer: the `cta` hook places it last. The Allons-y Studio name is signed in the signature face, Yellowtail, which `oss-head` declares. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The one place Allons-y Studio's contact address appears. The mark is inlined from the org's assets by `scripts/inline-svg.js`.",
+					"OSS call to action, at the foot of the page. Closes the page body, above the footer: the `cta` hook places it last with its default copy and actions. A page can also place it elsewhere and fill its slots with its own copy and links. The Allons-y Studio name is signed in the signature face, Yellowtail, which `oss-head` declares. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The mark is inlined from the org's assets by `scripts/inline-svg.js`.",
 			},
 		},
 		// The OSS site group lists its components together, so the category is named here.
 		webc: { category: "container" },
 	},
 };
+
+export const Flipped = { args: { variant: "flipped" } };
+
