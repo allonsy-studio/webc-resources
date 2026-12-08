@@ -74,7 +74,7 @@ For the npm badges in the footer, add `npmRelease` & `badgeColor` to the site da
 | Component | Locked | What it does |
 | --- | --- | --- |
 | `oss-bar` | Yes | The ink banner, in the `banner` hook before the header: the studio's "Brought to you by" lockup, linked to the studio & cropped so it stays readable on a phone |
-| `oss-cta` | Yes | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio name signed in Yellowtail. The only place Allons-y Studio's contact address appears |
+| `oss-cta` | Yes | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio name signed in Yellowtail. The only place Allons-y Studio's contact address appears. Placed by hand, its eyebrow, heading, description, & actions can be replaced through slots, & `@variant="flipped"` sets the panel in the opposite scheme's colors |
 | `oss-credit` | Yes | The footer credit, in the `credit` hook: the studio's footer lockup (mark, "Brought to you by", & wordmark), linked to the studio, light or dark by the page's scheme |
 | `oss-head` | No | The `head` hook: the Instrument Sans & PT Mono preloads & the self-hosted `@font-face` rules, with a fallback matched to each font's metrics |
 
@@ -104,7 +104,7 @@ The values follow the Allons-y Studio design system: ink, slate, latte, cream, &
 | `norn-sidebar-layout > div > article > h1` | A docs or package title in the mono face, under a short bar in the accent |
 | `norn-footer > footer` | A raised footer, led by the project name in the mono face |
 
-Yellowtail is kept for the studio name `oss-cta` signs. The call to action is a raised panel with yellow as its one accent.
+Yellowtail is kept for the studio name `oss-cta` signs. The call to action is a raised panel with yellow as its one accent; flipped, it is ink on a light page & cream on a dark one.
 
 The plugin also sets the theme color, `#33394e`, & `og:locale`, `en_US`, as prop defaults under the project's mapping.
 

@@ -1,0 +1,5 @@
+---
+title: Flipped
+order: 2
+---
+<div style="padding: 1.25rem"><oss-cta @variant="flipped"></oss-cta></div>

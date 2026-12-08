@@ -1,0 +1,22 @@
+---
+title: Custom content and links
+order: 3
+---
+<div style="padding: 1.25rem; display: grid; gap: 1.25rem">
+	<oss-cta>
+		<span slot="heading">Need a design system your team can keep?</span>
+		<p slot="description">Components, tokens, and documentation built in the open, with testing and accessibility reviews from day one.</p>
+		<template slot="actions" webc:nokeep>
+			<li><norn-link-button @href="#services">See the services</norn-link-button></li>
+			<li><norn-link-button @href="#work" @variant="secondary">Browse the work</norn-link-button></li>
+		</template>
+	</oss-cta>
+	<oss-cta @variant="flipped">
+		<p slot="eyebrow">Workshops</p>
+		<span slot="heading">Bring modern CSS to your team</span>
+		<p slot="description">Hands-on training on web standards, web components, and the newest CSS features.</p>
+		<template slot="actions" webc:nokeep>
+			<li><norn-link-button @href="#workshops">Plan a workshop</norn-link-button></li>
+		</template>
+	</oss-cta>
+</div>
