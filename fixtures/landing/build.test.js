@@ -88,7 +88,8 @@ describe("landing fixture with the OSS site layer", () => {
 		assert.ok(footer.includes("<strong>fixture-landing</strong>") && footer.includes(`<a href="${REPO}/blob/main/LICENSE">MPL-2.0</a>`));
 		assert.equal(footer.match(/<nav\b/g).length, 1, "one footer navigation");
 		const nav = namedBetween(footer, "nav", "Footer", "</nav>");
-		const [project, help] = nav.split("<strong>Help</strong>");
+		assert.equal(nav.match(/<li><a [^>]*><norn-icon>/g).length, nav.match(/<li>/g).length, "every footer link has an icon");
+		const [project, help] = nav.replace(/<norn-icon>[\s\S]*?<\/norn-icon>/g, "").split("<strong>Help</strong>");
 		assert.ok(project.includes(`<a href="${REPO}">GitHub</a>`) && project.includes(`${REPO}/blob/main/CHANGELOG.md`) && !project.includes("npmjs"));
 		for (const href of [`${REPO}/issues`, `${REPO}/blob/main/.github/CONTRIBUTING.md`, "https://github.com/allonsy-studio/.github/blob/main/CODE_OF_CONDUCT.md", "https://github.com/allonsy-studio/.github/blob/main/SECURITY.md"]) {
 			assert.ok(help.includes(`<a href="${href}">`), href);

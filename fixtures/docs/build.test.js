@@ -124,7 +124,7 @@ describe("docs fixture", () => {
 	});
 
 	test("conduct and security links come from the project's own files, not Allons-y Studio's", () => {
-		const help = between(pages["/"], "<strong>Help</strong>", "</nav>");
+		const help = between(pages["/"], "<strong>Help</strong>", "</nav>").replace(/<norn-icon>[\s\S]*?<\/norn-icon>/g, "");
 		assert.ok(help.includes(`<a href="${REPO}/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>`));
 		assert.ok(help.includes(`<a href="${REPO}/blob/main/SECURITY.md">Security policy</a>`));
 		assert.ok(!help.includes("allonsy-studio/.github"));

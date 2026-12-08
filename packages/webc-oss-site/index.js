@@ -107,18 +107,18 @@ export function ossProps(site, project, { docs = [], anchors = false, oss = true
 				{
 					heading: "Project",
 					links: [
-						...(facts.repo ? [{ href: facts.repo, title: "GitHub" }] : []),
-						...(facts.npm ? [{ href: facts.npm, title: "npm" }] : []),
-						...(facts.changelogUrl ? [{ href: facts.changelogUrl, title: "Changelog" }] : []),
+						...(facts.repo ? [{ href: facts.repo, title: "GitHub", icon: "github" }] : []),
+						...(facts.npm ? [{ href: facts.npm, title: "npm", icon: "npm" }] : []),
+						...(facts.changelogUrl ? [{ href: facts.changelogUrl, title: "Changelog", icon: "history" }] : []),
 					],
 				},
 				{
 					heading: "Help",
 					links: [
-						...(facts.issuesUrl ? [{ href: facts.issuesUrl, title: "Report an issue" }] : []),
-						...(facts.contributingUrl ? [{ href: facts.contributingUrl, title: "Contributing guide" }] : []),
-						...(conduct ? [{ href: conduct, title: "Code of conduct" }] : []),
-						...(security ? [{ href: security, title: "Security policy" }] : []),
+						...(facts.issuesUrl ? [{ href: facts.issuesUrl, title: "Report an issue", icon: "bug" }] : []),
+						...(facts.contributingUrl ? [{ href: facts.contributingUrl, title: "Contributing guide", icon: "pull-request" }] : []),
+						...(conduct ? [{ href: conduct, title: "Code of conduct", icon: "heart" }] : []),
+						...(security ? [{ href: security, title: "Security policy", icon: "shield" }] : []),
 					],
 				},
 			].filter((group) => group.links.length),
