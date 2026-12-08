@@ -38,7 +38,7 @@ describe("landing fixture with the OSS site layer", () => {
 		const actions = namedBetween(hero, "nav", "Get started", "</nav>");
 		assert.ok(actions.includes('<a href="#install" data-variant="primary">Get started</a>') && actions.includes(`<a href="${REPO}" data-variant="secondary">View on GitHub</a>`));
 		const chips = [...between(hero, "<norn-fact-list>", "</norn-fact-list>").matchAll(/<li>([\s\S]*?)<\/li>/g)].map((match) => match[1].replace(/<norn-icon>[\s\S]*?<\/norn-icon>|<\/?span>/g, "").trim());
-		assert.deepEqual(chips, ["Free &amp; open source", "License: MPL-2.0", "Node 22+"]);
+		assert.deepEqual(chips, ["Free &amp; open source", "License: MPL-2.0", "Node 24+"]);
 		assert.ok(hero.includes('<norn-code-block id="usage">') && hero.includes("<figcaption>example.js</figcaption>"));
 	});
 

@@ -20,6 +20,6 @@
 		"@allons-y/webc-patterns": "workspace:*"
 	},
 	"engines": {
-		"node": ">=22"
+		"node": ">=24"
 	}
 }

@@ -16,7 +16,7 @@ Beta. Versions are `0.1.0-beta.N` until 1.0.
 npm install --save-dev @11ty/eleventy @11ty/eleventy-plugin-webc @allons-y/webc-patterns @allons-y/webc-code-sample
 ```
 
-Node 22 or later. Evergreen browsers from about 2024. Features newer than that, such as the CSS Custom Highlight API, degrade gracefully: the code stays readable plain text.
+Node 24 or later. Evergreen browsers from about 2024. Features newer than that, such as the CSS Custom Highlight API, degrade gracefully: the code stays readable plain text.
 
 The package registers nothing itself. It is an optional peer dependency of `@allons-y/webc-patterns`: with it installed, the Norn plugin registers `norn-code-block`, the `nornTokenRanges` helper, & the Markdown add-on, & the Norn layouts show their samples with it. The copy button is the patterns package's `norn-copy-button`.
 
