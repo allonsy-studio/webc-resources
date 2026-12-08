@@ -70,6 +70,7 @@ test("ossProps: the head, header, and footer props from the site facts and proje
 		["Project", ["GitHub", "npm", "Changelog"]],
 		["Help", ["Report an issue", "Contributing guide", "Code of conduct", "Security policy"]],
 	]);
+	assert.deepEqual(props.footer.groups.flatMap(({ links }) => links.map(({ icon }) => icon)), ["github", "npm", "history", "bug", "pull-request", "heart", "shield"]);
 });
 
 test("ossProps: every header and footer link is an item, { href, title }", () => {
