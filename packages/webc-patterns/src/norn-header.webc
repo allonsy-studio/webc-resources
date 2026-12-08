@@ -107,6 +107,23 @@
 				}
 			}
 
+			/* Links to other sites follow the site's own, after a hairline before the first of them. */
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+				position: relative;
+
+				&::before {
+					content: "";
+					position: absolute;
+					inset-block: var(--norn-space-xs, t('space.xs'));
+					inset-inline-start: calc(-0.5 * var(--norn-space-xs, t('space.xs')) - 0.5px);
+					border-inline-start: 1px solid var(--norn-ui-border-color, t('ui.border.color'));
+				}
+			}
+
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]) > norn-icon:last-child {
+				font-size: 0.875em;
+			}
+
 			/* Narrow, the links fold into a control at the end of the brand's row. Open, they take the full width below it. */
 			@container (max-width: 40rem) {
 				& > header {
@@ -131,6 +148,15 @@
 
 				& > header > details > nav > a {
 					padding-inline: var(--norn-space-s, t('space.s'));
+				}
+
+				& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+					&::before {
+						inset-block: 0 auto;
+						inset-inline: 0;
+						border-inline-start: 0;
+						border-block-start: 1px solid var(--norn-ui-border-color, t('ui.border.color'));
+					}
 				}
 
 				& > header > details > summary {

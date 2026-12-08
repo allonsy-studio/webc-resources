@@ -59,7 +59,9 @@ describe("landing fixture with the OSS site layer", () => {
 		const header = between(pages["/"], "<norn-header>", "</norn-header>");
 		assert.ok(header.includes('<img src="/assets/img/logo.svg" alt="fixture-landing">'));
 		const nav = namedBetween(header, "nav", "Primary", "</nav>");
-		assert.deepEqual([...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((match) => match[2]), ["Install", "Usage", "Features", "GitHub"]);
+		assert.deepEqual([...nav.matchAll(/<a href="([^"]+)">([^<]+)/g)].map((match) => match[2]), ["Install", "Usage", "Features", "GitHub"]);
+		assert.match(nav, /<a href="https:\/\/github\.com\/[^"]+">GitHub<norn-icon[^>]*>\s*<svg/, "a link to another site ends with the external icon");
+		assert.ok(!/<a href="#[^"]+">[^<]+<norn-icon/.test(nav), "the page's own links have no external icon");
 		assert.ok(!/npmjs|>Docs</.test(nav));
 	});
 
