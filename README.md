@@ -34,7 +34,7 @@ Beta. The packages publish as `0.1.0-beta.N`. The plugin, the six layouts & thei
 
 ## Development
 
-The packages support Node 22 or later. CI runs Node 22 & 24, & `.nvmrc` pins 24 for development & releases.
+The packages support Node 24 or later. CI runs Node 26 & 24, & `.nvmrc` pins 26 for development & releases.
 
 ```sh
 yarn install

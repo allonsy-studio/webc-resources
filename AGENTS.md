@@ -50,7 +50,7 @@ preview/           the component preview: an Eleventy site with a page and stori
 | `yarn docs:build` | Build the preview into `preview/_site` |
 | `yarn opx release add` | Record a changeset |
 
-`yarn test`, `yarn pack:check`, `yarn docs:start`, and `yarn docs:build` run `yarn build` first. A test file run on its own with `node --test` reads the compiled `components/`, so run `yarn build` before it. Node 22 or later. CI runs 22 and 24, and `.nvmrc` pins 24. Commits run `opx lint` through the Husky `post-commit` hook.
+`yarn test`, `yarn pack:check`, `yarn docs:start`, and `yarn docs:build` run `yarn build` first. A test file run on its own with `node --test` reads the compiled `components/`, so run `yarn build` before it. Node 24 or later. CI runs 26 and 24, and `.nvmrc` pins 26. Commits run `opx lint` through the Husky `post-commit` hook.
 
 ## Component conventions
 

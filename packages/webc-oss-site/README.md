@@ -17,7 +17,7 @@ npm install --save-dev @11ty/eleventy @11ty/eleventy-plugin-webc @allons-y/webc-
 npm install --save-dev @allons-y/webc-code-sample   # optional: highlighted code samples
 ```
 
-`@allons-y/webc-patterns` is a peer dependency: the OSS site plugin adds its Norn plugin. The project is an ES module (`"type": "module"`). Node 22 or later.
+`@allons-y/webc-patterns` is a peer dependency: the OSS site plugin adds its Norn plugin. The project is an ES module (`"type": "module"`). Node 24 or later.
 
 Evergreen browsers from about 2024. Features newer than that degrade gracefully.
 

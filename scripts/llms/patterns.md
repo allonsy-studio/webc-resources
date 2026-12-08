@@ -26,7 +26,7 @@ export default function (config) {
 
 - `props` maps the project's own page data to the layout props. Without it, each layout prop is read from the same-named page data. It also runs against placeholder data, so it must not throw on missing data.
 - Other options: `layouts`, `components`, `exclude`, `strings`, `markdown`, `defaults`, `icons`. The README lists what each does.
-- The project is an ES module and needs Node 22 or later. `@11ty/eleventy` and `@11ty/eleventy-plugin-webc` are peer dependencies.
+- The project is an ES module and needs Node 24 or later. `@11ty/eleventy` and `@11ty/eleventy-plugin-webc` are peer dependencies.
 - For the Allons-y Studio brand, use `@allons-y/webc-oss-site` in place of this plugin. It adds this one.
 - Fail-fast rules the plugin enforces: a second plugin registration, a project layout or include named like a shipped layout, and a page that sets the reserved `norn` front matter key all fail the build.
 
