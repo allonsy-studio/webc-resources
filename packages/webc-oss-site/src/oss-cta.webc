@@ -88,8 +88,8 @@
 				& > span:last-child {
 					color: var(--norn-text-muted, t('text.muted'));
 					font-family: var(--norn-font-mono, t('font.mono'));
-					font-size: 0.45em;
-					letter-spacing: 0.2em;
+					font-size: 0.8em;
+					letter-spacing: 0.12em;
 					text-transform: uppercase;
 				}
 			}
