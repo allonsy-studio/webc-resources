@@ -1,5 +1,14 @@
 # @allons-y/webc-oss-site
 
+## 0.1.0-beta.8
+
+### Minor Changes
+
+-   `norn-hero` takes an optional `image` slot, such as a project's mascot, laid out by a container query on the hero's own width: above the headline at up to 10rem while the hero is narrower than 52rem, & from there in a second column beside the headline, lede, actions, & facts, with a code block across both. It's left out of print. The three home layouts, `norn-landing`, `norn-docs-home`, & `norn-workspaces-home`, fill the slot from a new `image` prop. Set `heroImage` in `project.json` (`src`, plus `alt` only when the image carries meaning, & `width` & `height`), & `ossProps` passes it on as `image`. (📝 [#41](https://github.com/allonsy-studio/webc-resources/pull/41)) — thanks [@castastrophe](https://github.com/castastrophe)!
+-   Add an accent setting and slots to `oss-cta`. `@accent` gives a navy panel on a light page and a cream one on a dark page. The `eyebrow`, `heading`, `body`, and `actions` slots take a page's own copy and links, with the studio's copy as the fallback, so the `cta` hook renders as before. (📝 [#42](https://github.com/allonsy-studio/webc-resources/pull/42)) — thanks [@castastrophe](https://github.com/castastrophe)!
+
+    `oss-head` preloads Yellowtail, since the call to action now signs the studio name on every page, so the name no longer flickers from its fallback on a slow connection.
+
 ## 0.1.0-beta.7
 
 ### Minor Changes
