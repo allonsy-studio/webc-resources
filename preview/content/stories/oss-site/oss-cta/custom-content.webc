@@ -4,7 +4,6 @@ order: 2
 ---
 <div style="display: grid; gap: 1.25rem; padding: 1.25rem">
 	<oss-cta @accent>
-		<p slot="eyebrow">Allons-y Studio</p>
 		<span slot="heading">Read more on the blog</span>
 		<p slot="body">Notes on CSS, web components, and design systems, from the studio's own projects.</p>
 		<template slot="actions" webc:nokeep>

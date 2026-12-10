@@ -35,7 +35,7 @@ A bounded surface that holds content: a card, a card grid, a section, a hero.
 
 Tag: `<oss-cta>`.
 
-OSS call to action, at the foot of the page. Closes the page body, above the footer: the `cta` hook places it last with its default copy and actions. A page can also place it elsewhere and fill its slots with its own copy and links. The Allons-y Studio name is signed in the signature face, Yellowtail, which `oss-head` declares. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The mark is inlined from the org's assets by `scripts/inline-svg.js`.
+OSS call to action, at the foot of the page. Closes the page body, above the footer: the `cta` hook places it last with its default copy and actions. A page can also place it elsewhere and fill its slots with its own copy and links. The eyebrow is the Allons-y Studio wordmark in text: the name signed in the signature face, Yellowtail, which `oss-head` declares, its hyphen a slanted magenta bar, and "Studio" under it in the mono face, tracked wide. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The mark is inlined from the org's assets by `scripts/inline-svg.js`.
 
 Props:
 
@@ -44,12 +44,12 @@ Props:
 
 Slots:
 
-- `eyebrow`: The line over the heading, signed in Yellowtail, as one element, such as `<p slot="eyebrow">Allons-y Studio</p>`. Falls back to "Allons-y Studio".
+- `eyebrow`: The line over the heading, signed in Yellowtail, as one element, such as `<p slot="eyebrow">Open source, by the studio</p>`. Falls back to the Allons-y Studio wordmark.
 - `heading`: The heading's text, as one element, such as `<span slot="heading">Work with us</span>`. The level setting picks the heading element around it. Falls back to the studio's call to action.
 - `body`: The text under the heading, as one element, such as `<p slot="body">…</p>`. Falls back to the studio's one-line pitch.
 - `actions`: The links, as list items in one `<template slot="actions" webc:nokeep>`, usually `norn-link-button`s. Falls back to the discovery call and the studio's email.
 
-Global tokens it reads: `--norn-ui-border-radius`, `--norn-surface-raised`, `--norn-text-base`, `--norn-space-s`, `--norn-space-m`, `--norn-space-l`, `--norn-space-xl`.
+Global tokens it reads: `--norn-ui-border-radius`, `--norn-surface-raised`, `--norn-text-base`, `--norn-text-muted`, `--norn-font-mono`, `--norn-space-s`, `--norn-space-m`, `--norn-space-l`, `--norn-space-xl`.
 
 ### Component components
 
