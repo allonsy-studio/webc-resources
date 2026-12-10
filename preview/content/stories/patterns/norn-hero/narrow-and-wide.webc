@@ -1,0 +1,36 @@
+---
+title: With an image, narrow & wide
+order: 3
+ownH1: true
+bleed: true
+---
+<div style="display: flex; flex-wrap: wrap; align-items: start; gap: 2rem; padding: 1rem">
+	<div style="inline-size: min(100%, 24rem); border: 1px dashed currentcolor">
+		<p style="margin: 0.5rem 1rem 0"><strong>Narrow:</strong> a 24rem hero stacks the image above the headline.</p>
+		<norn-hero>
+			<img slot="image" src="/assets/img/mascot.svg" alt="" width="240" height="200">
+			<h1><span>Example project</span> <span>A short line about what it does</span></h1>
+			<p>Greet anyone by name, from code or from the command line, with no setup.</p>
+			<norn-code-block @language="sh" @code="$ npm install @example/project"></norn-code-block>
+		</norn-hero>
+	</div>
+	<div style="inline-size: min(100%, 60rem); border: 1px dashed currentcolor">
+		<p style="margin: 0.5rem 1rem 0"><strong>Wide:</strong> from 52rem, the image sits beside the text & the code block spans both columns.</p>
+		<norn-hero>
+			<img slot="image" src="/assets/img/mascot.svg" alt="" width="240" height="200">
+			<h1><span>Example project</span> <span>A short line about what it does</span></h1>
+			<p>Greet anyone by name, from code or from the command line, with no setup.</p>
+			<nav aria-label="Get started">
+				<ul role="list">
+					<li><norn-link-button @href="#install">Get started</norn-link-button></li>
+					<li><norn-link-button @href="https://example.com/" @variant="secondary">View on GitHub</norn-link-button></li>
+				</ul>
+			</nav>
+			<norn-fact-list @gap="l">
+				<li><norn-icon @name="check"></norn-icon>Free &amp; open source</li>
+				<li><norn-icon @name="check"></norn-icon>License: MPL-2.0</li>
+			</norn-fact-list>
+			<norn-code-block @language="sh" @code="$ npm install @example/project"></norn-code-block>
+		</norn-hero>
+	</div>
+</div>

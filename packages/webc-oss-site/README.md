@@ -67,7 +67,7 @@ For the npm badges in the footer, add `npmRelease` & `badgeColor` to the site da
 
 ### ossProps
 
-`ossProps(site, project, { docs, anchors, oss })` maps the site facts from `buildSite` & a `project.json` to the layout props, with the OSS site theme's link set in English: the header's section anchors (with `anchors`), Docs (with a book icon, when `docs` has pages), GitHub, & npm links; the footer's name, tagline, npm badges once the package is released, license, & the Project & Help groups. Conduct & security links come from the project's own files first, then Allons-y Studio's policies; `oss: false` leaves them out. A project adds its page's own props, such as `title`, `docs`, & `ogImage`, after it. It never throws on missing data.
+`ossProps(site, project, { docs, anchors, oss })` maps the site facts from `buildSite` & a `project.json` to the layout props, with the OSS site theme's link set in English: the header's section anchors (with `anchors`), Docs (with a book icon, when `docs` has pages), GitHub, & npm links; the footer's name, tagline, npm badges once the package is released, license, & the Project & Help groups. Conduct & security links come from the project's own files first, then Allons-y Studio's policies; `oss: false` leaves them out. A `project.json` `heroImage` (`src`, plus `alt`, `width`, & `height`) becomes the home layouts' `image`, with its file under `/assets/img/`. A project adds its page's own props, such as `title`, `docs`, & `ogImage`, after it. It never throws on missing data.
 
 ## Components
 

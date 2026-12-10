@@ -1,0 +1,11 @@
+---
+title: With a hero image
+order: 2
+layout: norn-landing.webc
+anchors: true
+project:
+  heroImage:
+    src: mascot.svg
+    width: 240
+    height: 200
+---

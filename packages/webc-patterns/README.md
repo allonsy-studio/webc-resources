@@ -161,6 +161,7 @@ The hero with the install sample, then the docs pages as a contents list, then t
 | Prop | Shape | Default | Rendered as |
 | --- | --- | --- | --- |
 | `lede` | string | `description` | The hero paragraph |
+| `image` | `{ src, alt?, width?, height? }` | none | An image in the hero's `image` slot, such as a mascot: above the headline when the hero is narrow, beside its text from 52rem. Decorative without `alt`, & left out of print |
 | `install` | string | none | The install sample in the hero |
 | `repo` | string | none | The "View on GitHub" button |
 | `docs` | `{ href, title, description? }[]` | `[]` | The contents list, & the "Read the docs" button to the first page |
@@ -172,6 +173,7 @@ The hero with a sample, then install, features, & packages sections, then the pa
 | Prop | Shape | Default | Rendered as |
 | --- | --- | --- | --- |
 | `lede` | string | `description` | The hero paragraph |
+| `image` | `{ src, alt?, width?, height? }` | none | An image in the hero's `image` slot, such as a mascot: above the headline when the hero is narrow, beside its text from 52rem. Decorative without `alt`, & left out of print |
 | `repo` | string | none | The "View on GitHub" button |
 | `license`, `node` | string | none | Facts under the hero, such as "License: MIT" & "Node 24+" |
 | `install` | string | none | The install sample; with `usage`, its own section |
@@ -186,6 +188,7 @@ A monorepo's home page: the hero with the install sample, then an index of the w
 | Prop | Shape | Default | Rendered as |
 | --- | --- | --- | --- |
 | `lede` | string | `description` | The hero paragraph |
+| `image` | `{ src, alt?, width?, height? }` | none | An image in the hero's `image` slot, such as a mascot: above the headline when the hero is narrow, beside its text from 52rem. Decorative without `alt`, & left out of print |
 | `install` | string | none | The install sample |
 | `repo` | string | none | The "View on GitHub" button |
 | `workspaces` | `{ href, title, description? }[]` | `[]` | Cards in the packages section |

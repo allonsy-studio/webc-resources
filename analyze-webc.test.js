@@ -230,11 +230,14 @@ test("real components: norn-code-block's code and language, norn-icon's required
 	assert.equal(propOf(head, "theme-toggle").boolean, true, "a webc:if on a script is read");
 });
 
-test("real layouts: norn-landing leaves norn-base's props to it, and renders its body", () => {
+test("real layouts: norn-landing leaves norn-base's props to it and renders its body, & every home layout takes an image", () => {
 	const landing = analyzeFile(source("webc-patterns", "src", "layouts", "norn-landing.webc"));
 	assert.deepEqual(names(landing).sort(), ["features", "image", "install", "lede", "license", "node", "packages", "repo", "usage"]);
 	assert.deepEqual(landing.inherited.sort(), ["description", "name", "tagline"]);
 	assert.deepEqual(landing.slots.map(({ name }) => name), ["default"]);
+	for (const home of ["norn-docs-home", "norn-workspaces-home"]) {
+		assert.ok(names(analyzeFile(source("webc-patterns", "src", "layouts", `${home}.webc`))).includes("image"), home);
+	}
 	const docs = analyzeFile(source("webc-patterns", "src", "layouts", "norn-docs.webc"));
 	assert.deepEqual(names(docs).sort(), ["docs", "next", "prev", "search"]);
 });

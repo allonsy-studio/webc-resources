@@ -1,3 +1,4 @@
 {
+	"heroImage": { "src": "mascot.svg", "width": 240, "height": 200 },
 	"lede": "A fixture workspaces site with one page per package."
 }

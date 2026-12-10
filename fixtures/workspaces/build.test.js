@@ -30,10 +30,11 @@ describe("workspaces fixture", () => {
 		assert.ok(!Object.values(pages).some((html) => html.includes("@example/internal")));
 	});
 
-	test("the home page indexes the workspaces in the mono face", () => {
+	test("the home page shows the hero image & indexes the workspaces in the mono face", () => {
 		const html = pages["/"];
 		const hero = between(html, "<norn-hero>", "</norn-hero>");
 		assert.ok(hero.includes('<a href="#packages" data-variant="primary">Browse packages</a>') && hero.includes('<norn-code-block id="install">'));
+		assert.match(hero, /<header><div data-media><img src="\/assets\/img\/mascot\.svg" alt width="240" height="200"><\/div>\s*<h1>/, "the hero image leads the hero, decorative without an alt");
 		const index = between(html, '<section id="packages"', "</section>");
 		assert.ok(index.includes('<article data-title-face="mono">'));
 		assert.deepEqual([...index.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((match) => [match[1], match[2]]), [
