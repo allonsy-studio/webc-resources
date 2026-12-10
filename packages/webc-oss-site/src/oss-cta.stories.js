@@ -10,7 +10,7 @@ export default {
 	component: "oss-cta",
 	argTypes: {
 		level: { description: "The heading level, to fit the page outline. Any other value gives the default." },
-		variant: { description: "Flipped swaps the panel's scheme: navy on a light page, cream on a dark one. Any other value gives the default panel." },
+		accent: { description: "Swaps the panel's scheme: navy on a light page, cream on a dark one. The yellow actions stay." },
 		eyebrow: { description: 'The line over the heading, signed in Yellowtail, as one element, such as `<p slot="eyebrow">Allons-y Studio</p>`. Falls back to "Allons-y Studio".' },
 		heading: { description: "The heading's text, as one element, such as `<span slot=\"heading\">Work with us</span>`. The level setting picks the heading element around it. Falls back to the studio's call to action." },
 		body: { description: 'The text under the heading, as one element, such as `<p slot="body">…</p>`. Falls back to the studio\'s one-line pitch.' },
@@ -28,5 +28,5 @@ export default {
 	},
 };
 
-export const Flipped = { args: { variant: "flipped" } };
+export const Accent = { args: { accent: true } };
 

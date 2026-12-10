@@ -6,7 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 --->
-<oss-cta webc:root="override" :style="variant === 'flipped' ? '--_variant: flipped' : ''"><section>
+<oss-cta webc:root="override" :style="accent === true || accent === '' || accent === 'true' ? '--_accent: on' : ''"><section>
 	<svg aria-hidden="true" width="72" height="72" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M 433.41 375.67 A 214 214 0 0 1 209.68 464.93" fill="none" stroke="#7BD1E6" stroke-width="42" stroke-linecap="butt"/><circle cx="433.41" cy="375.67" r="21.00" fill="#7BD1E6"/><path d="M 188.10 458.94 A 214 214 0 0 1 42.29 267.20" fill="none" stroke="#C92C6B" stroke-width="42" stroke-linecap="butt"/><path d="M 42.29 244.80 A 214 214 0 0 1 188.10 53.06" fill="none" stroke="#FF9A56" stroke-width="42" stroke-linecap="butt"/><path d="M 209.68 47.07 A 214 214 0 0 1 433.41 136.33" fill="none" stroke="#FFD36C" stroke-width="42" stroke-linecap="butt"/><circle cx="433.41" cy="136.33" r="21.00" fill="#FFD36C"/><rect x="374" y="224" width="118" height="64" rx="26" fill="#EFEBDF" stroke="#33394E" stroke-width="16"/><circle cx="256" cy="256" r="150" fill="#EFEBDF" stroke="#33394E" stroke-width="16"/><circle cx="256" cy="256" r="104" fill="#C2B1A6"/></svg>
 	<div>
 		<slot name="eyebrow"><p>Allons-y Studio</p></slot>
@@ -84,8 +84,8 @@
 				list-style: none;
 			}
 
-			/* Flipped swaps the panel's scheme: navy on a light page, cream on a dark one. */
-			@container style(--_variant: flipped) {
+			/* Accent swaps the panel's scheme: navy on a light page, cream on a dark one. */
+			@container style(--_accent: on) {
 				& > section {
 					--norn-text-base: light-dark(#fbf9f3, #33394e);
 					--norn-text-accent: light-dark(#ffd147, #7d5208);
