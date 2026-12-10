@@ -141,11 +141,12 @@
 				margin: 0;
 			}
 
-			/* The Allons-y Studio wordmark: the name signed, its hyphen a slanted magenta bar, and the mono, widely tracked "Studio" under it in muted text. */
+			/* The Allons-y Studio wordmark on one line: the name signed, its hyphen a slanted magenta bar, then a tracked mono "Studio" in muted text on the same baseline. */
 			& > section > div > p:first-child {
-				display: grid;
-				justify-items: start;
-				gap: 0.35rem;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				column-gap: 0.3em;
 				font-family: var(--_signature);
 				font-size: 1.75em;
 				font-weight: 400;
@@ -167,8 +168,8 @@
 				& > span:last-child {
 					color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
 					font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-					font-size: 0.4em;
-					letter-spacing: 0.85em;
+					font-size: 0.45em;
+					letter-spacing: 0.2em;
 					text-transform: uppercase;
 				}
 			}
