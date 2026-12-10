@@ -333,7 +333,7 @@ Global tokens it reads: `--norn-ui-border-color`, `--norn-ui-radius-s`, `--norn-
 
 Tag: `<norn-hero>`.
 
-Page intro, in the default slot: an h1, a lede, the actions, the facts, and anything after, such as an install `norn-code-block`. Write the h1 as one or two `<span>`s: the name, then a tagline in the accent color. The actions are a `<nav aria-labelledby="…">`, pointing at a hidden name, holding a `<ul role="list">` of `norn-link-button`s, and the facts a `norn-fact-list` with `@gap="l"`.
+Page intro, in the default slot: an h1, a lede, the actions, the facts, and anything after, such as an install `norn-code-block`. Write the h1 as one or two `<span>`s: the name, then a tagline in the accent color. The actions are a `<nav aria-labelledby="…">`, pointing at a hidden name, holding a `<ul role="list">` of `norn-link-button`s, and the facts a `norn-fact-list` with `@gap="l"`. The `image` slot lays out by the hero's own width, a container query: above the h1 at up to 10rem while the hero is narrower than 52rem, and from there in a second column beside the h1, lede, actions, and facts, with anything after, such as the code block, across both columns. The image doesn't print.
 
 Props:
 
@@ -342,6 +342,7 @@ Props:
 Slots:
 
 - `default`: The h1, lede, actions, facts, and extras, in that order.
+- `image`: An image beside the text, such as a project's mascot: one `<img>` or `<picture>`, with `width` and `height`, and `alt=""` when it only decorates.
 
 Global tokens it reads: `--norn-text-muted`, `--norn-text-accent`, `--norn-text-measure`, `--norn-font-heading`, `--norn-font-size-l`, `--norn-space-xs`, `--norn-space-s`, `--norn-space-m`, `--norn-space-l`, `--norn-space-xl`, `--norn-layout-width`.
 
@@ -710,10 +711,11 @@ Global tokens it reads: `--norn-space-m`.
 
 Layout: front matter `layout: norn-docs-home.webc`.
 
-A docs site's home page: the hero with the install sample, then the docs pages as a contents list, each title and then its description. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. The install sample is a `norn-code-block`: highlighted with `@allons-y/webc-code-sample`, and a plain `<pre><code>` without it. Its texts ("Get started", "Read the docs", "View on GitHub", "Documentation") come from `componentStrings` under `norn-docs-home`, then English.
+A docs site's home page: the hero, with an optional image beside its text and the install sample, then the docs pages as a contents list, each title and then its description. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. The install sample is a `norn-code-block`: highlighted with `@allons-y/webc-code-sample`, and a plain `<pre><code>` without it. Its texts ("Get started", "Read the docs", "View on GitHub", "Documentation") come from `componentStrings` under `norn-docs-home`, then English.
 
 Props:
 
+- `image` ({ src: string, alt?: string, width?: number, height?: number }, optional): An image in the hero, such as the project's mascot: above the headline when narrow, beside the text when wide. Decorative unless it has an `alt`.
 - `lede` (string, optional): The hero paragraph. Falls back to the description.
 - `install` (string, optional): The install command.
 - `repo` (string, optional): The repository's URL.
@@ -729,10 +731,11 @@ Global tokens it reads: `--norn-ui-border-radius`, `--norn-ui-focus-width`, `--n
 
 Layout: front matter `layout: norn-landing.webc`.
 
-A project's landing page: the hero with the usage or install sample, then the install, features, and packages sections. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. Samples are `norn-code-block`s: highlighted with `@allons-y/webc-code-sample`, and plain `<pre><code>` without it. Its texts ("Get started", "View on GitHub", "Free & open source", "License: {license}", "Node {node}", and the section headings) come from `componentStrings` under `norn-landing`, then English.
+A project's landing page: the hero, with an optional image beside its text and the usage or install sample, then the install, features, and packages sections. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. Samples are `norn-code-block`s: highlighted with `@allons-y/webc-code-sample`, and plain `<pre><code>` without it. Its texts ("Get started", "View on GitHub", "Free & open source", "License: {license}", "Node {node}", and the section headings) come from `componentStrings` under `norn-landing`, then English.
 
 Props:
 
+- `image` ({ src: string, alt?: string, width?: number, height?: number }, optional): An image in the hero, such as the project's mascot: above the headline when narrow, beside the text when wide. Decorative unless it has an `alt`.
 - `lede` (string, optional): The hero paragraph. Falls back to the description.
 - `repo` (string, optional): The repository's URL.
 - `license` (string, optional): The license name, for the hero's facts.
@@ -765,10 +768,11 @@ Slots:
 
 Layout: front matter `layout: norn-workspaces-home.webc`.
 
-A monorepo's home page: the hero with the install sample, then an index of the workspaces, titles in the mono face. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. The install sample is a `norn-code-block`: highlighted with `@allons-y/webc-code-sample`, and a plain `<pre><code>` without it. Its texts ("Get started", "Browse packages", "View on GitHub", "Packages") come from `componentStrings` under `norn-workspaces-home`, then English.
+A monorepo's home page: the hero, with an optional image beside its text and the install sample, then an index of the workspaces, titles in the mono face. Extends `norn-base`. The page body follows the sections, in a section of its own, in `norn-rich-text`. Markdown is compiled once, as on `norn-docs`, and a page with no body renders no section. The install sample is a `norn-code-block`: highlighted with `@allons-y/webc-code-sample`, and a plain `<pre><code>` without it. Its texts ("Get started", "Browse packages", "View on GitHub", "Packages") come from `componentStrings` under `norn-workspaces-home`, then English.
 
 Props:
 
+- `image` ({ src: string, alt?: string, width?: number, height?: number }, optional): An image in the hero, such as the project's mascot: above the headline when narrow, beside the text when wide. Decorative unless it has an `alt`.
 - `lede` (string, optional): The hero paragraph. Falls back to the description.
 - `install` (string, optional): The install command.
 - `repo` (string, optional): The repository's URL.

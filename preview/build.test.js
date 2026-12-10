@@ -180,6 +180,11 @@ describe("the preview build", () => {
 		for (const url of ["/frames/patterns/norn-base/default/", "/frames/patterns/norn-docs-home/default/", "/frames/patterns/norn-workspaces-home/default/"]) {
 			assert.ok(!/<oss-(bar|cta|credit)/.test(pageFor(output, url)), `${url} has no OSS part`);
 		}
+		for (const layout of ["norn-landing", "norn-docs-home", "norn-workspaces-home"]) {
+			const hero = pageFor(output, `/frames/patterns/${layout}/hero-image/`);
+			assert.match(hero, /<norn-hero><header><div data-media><img src="[^"]*\/assets\/img\/mascot\.svg" alt width="240" height="200">/, `${layout} shows the hero image`);
+			assert.ok(!pageFor(output, `/frames/patterns/${layout}/default/`).includes("mascot.svg"), `${layout}'s default story has no hero image`);
+		}
 		const story = catalog.components.find(({ name }) => name === "norn-landing").stories[0];
 		assert.ok(story.source.startsWith("---\ntitle: Default") && story.source.includes("layout: norn-landing.webc"), "a layout story's source shows its front matter");
 	});

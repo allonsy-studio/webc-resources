@@ -1,0 +1,10 @@
+---
+title: With a hero image
+order: 2
+layout: norn-docs-home.webc
+project:
+  heroImage:
+    src: mascot.svg
+    width: 240
+    height: 200
+---

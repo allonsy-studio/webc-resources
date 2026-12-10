@@ -85,6 +85,7 @@ export function ossProps(site, project, { docs = [], anchors = false, oss = true
 		icon: iconOf(own.favicon),
 		touchIcon: iconOf(own.appleTouchIcon),
 		logo: own.logo ? { src: iconOf(own.logo), alt: facts.name } : undefined,
+		image: isObject(own.heroImage) && own.heroImage.src ? { ...own.heroImage, src: iconOf(own.heroImage.src) } : undefined,
 		nav: [
 			...(anchors ? [{ href: "#install", title: "Install" }] : []),
 			...(anchors && own.usage ? [{ href: "#usage", title: "Usage" }] : []),

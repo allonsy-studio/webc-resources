@@ -39,11 +39,12 @@ describe("docs fixture", () => {
 		for (const url of ["/getting-started/", "/usage/", "/reference/"]) assert.ok(pages[url].includes("<norn-sidebar-layout>") && pages[url].includes('<norn-rich-text data-measure="none" data-pagefind-body>'), `${url}: norn-docs`);
 	});
 
-	test("the home page links the first docs page and indexes every page with its description", () => {
+	test("the home page shows the hero image, links the first docs page, & indexes every page with its description", () => {
 		const html = pages["/"];
 		const hero = between(html, "<norn-hero>", "</norn-hero>");
 		assert.ok(hero.includes('<a href="/getting-started/" data-variant="primary">Read the docs</a>') && hero.includes(`<a href="${REPO}" data-variant="secondary">View on GitHub</a>`));
 		assert.ok(hero.includes('<norn-code-block id="install">') && hero.includes("npm install fixture-docs"));
+		assert.match(hero, /<header><div data-media><img src="\/assets\/img\/mascot\.svg" alt="The fixture mascot, smiling" width="240" height="200"><\/div>\s*<h1>/, "the hero image leads the hero, with its alt text");
 		const index = between(html, '<section id="docs"', "</section>");
 		assert.ok(index.includes("<h2>Documentation</h2>"));
 		assert.ok(index.includes("<dl data-norn-contents>") && !index.includes("<norn-card"), "a contents list, not cards");

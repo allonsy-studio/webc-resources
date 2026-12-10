@@ -1,3 +1,4 @@
 {
+	"heroImage": { "src": "mascot.svg", "alt": "The fixture mascot, smiling", "width": 240, "height": 200 },
 	"lede": "A fixture docs site with a sidebar, a pager, and code samples."
 }

@@ -524,8 +524,8 @@ test("norn-hero takes its width as a prop, from the layout width or the measure,
 	assert.ok(!/--norn-hero-/.test(css), "no --norn-hero-* custom property");
 	assert.ok(css.includes("--_width: var(--norn-layout-width, t('layout.width'));") && css.includes('& > header[data-width="measure"] { --_width: var(--norn-text-measure, t(\'text.measure\')); }'), "layout, or the measure");
 	assert.ok(css.includes("color: var(--norn-text-accent, t('text.accent'));"), "the tagline");
-	assert.ok((await render('<norn-hero @width="measure"><h1>A</h1></norn-hero>')).includes('<header data-width="measure">'), "@width=\"measure\" renders");
-	for (const value of ["layout", "wide"]) assert.ok((await render(`<norn-hero @width="${value}"><h1>A</h1></norn-hero>`)).includes("<header><h1>"), `@width="${value}" is the layout width`);
+	assert.ok((await render('<norn-hero @width="measure"><h1>A</h1></norn-hero>')).includes('<header data-width="measure"><div data-media></div><h1>'), "@width=\"measure\" renders");
+	for (const value of ["layout", "wide"]) assert.ok((await render(`<norn-hero @width="${value}"><h1>A</h1></norn-hero>`)).includes("<header><div data-media></div><h1>"), `@width="${value}" is the layout width, with the empty image wrapper`);
 });
 
 test("norn-rich-text takes its measure as a prop, and its rules and code fill from shared tokens", async () => {

@@ -73,6 +73,12 @@ test("ossProps: the head, header, and footer props from the site facts and proje
 	assert.deepEqual(props.footer.groups.flatMap(({ links }) => links.map(({ icon }) => icon)), ["github", "npm", "history", "bug", "pull-request", "heart", "shield"]);
 });
 
+test("ossProps: the hero image from project.json, its file under assets/img", () => {
+	assert.deepEqual(ossProps(SITE, { heroImage: { src: "mascot.png", width: 560, height: 527 } }).image, { src: "/assets/img/mascot.png", width: 560, height: 527 });
+	assert.deepEqual(ossProps(SITE, { heroImage: { src: "mascot.png", alt: "A courier" } }).image, { src: "/assets/img/mascot.png", alt: "A courier" });
+	for (const heroImage of [undefined, {}, "mascot.png"]) assert.equal(ossProps(SITE, { heroImage }).image, undefined, JSON.stringify(heroImage));
+});
+
 test("ossProps: every header and footer link is an item, { href, title }", () => {
 	const props = ossProps(SITE, { usage: { language: "js", code: "x" }, features: [{ title: "Fast", description: "Quick." }] }, { docs: [{ href: "/start/", title: "Start" }], anchors: true });
 	const links = [...props.nav, ...props.footer.groups.flatMap((group) => group.links)];
