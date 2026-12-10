@@ -126,7 +126,7 @@
 				<div webc:for="group of $data.norn.footer.groups">
 					<p><strong @text="group.heading"></strong></p>
 					<ul>
-						<li webc:for="link of group.links"><a :href="link.href" @text="link.title"></a></li>
+						<li webc:for="link of group.links"><a :href="link.href"><norn-icon webc:if="link.icon" :@name="link.icon"></norn-icon><span webc:nokeep @text="link.title"></span></a></li>
 					</ul>
 				</div>
 			</nav>

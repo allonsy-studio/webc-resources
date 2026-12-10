@@ -17,7 +17,7 @@ npm install --save-dev @11ty/eleventy @11ty/eleventy-plugin-webc @allons-y/webc-
 npm install --save-dev @allons-y/webc-code-sample   # optional: highlighted code samples
 ```
 
-`@allons-y/webc-patterns` is a peer dependency: the OSS site plugin adds its Norn plugin. The project is an ES module (`"type": "module"`). Node 22 or later.
+`@allons-y/webc-patterns` is a peer dependency: the OSS site plugin adds its Norn plugin. The project is an ES module (`"type": "module"`). Node 24 or later.
 
 Evergreen browsers from about 2024. Features newer than that degrade gracefully.
 
@@ -67,16 +67,16 @@ For the npm badges in the footer, add `npmRelease` & `badgeColor` to the site da
 
 ### ossProps
 
-`ossProps(site, project, { docs, anchors, oss })` maps the site facts from `buildSite` & a `project.json` to the layout props, with the OSS site theme's link set in English: the header's section anchors (with `anchors`), Docs (with a book icon, when `docs` has pages), GitHub, & npm links; the footer's name, tagline, npm badges once the package is released, license, & the Project & Help groups. Conduct & security links come from the project's own files first, then Allons-y Studio's policies; `oss: false` leaves them out. A `project.json` `heroImage` (`src`, plus `alt`, `width`, & `height`) becomes the home layouts' `image`, with its file under `/assets/img/`. A project adds its page's own props, such as `title`, `docs`, & `ogImage`, after it. It never throws on missing data.
+`ossProps(site, project, { docs, anchors, oss })` maps the site facts from `buildSite` & a `project.json` to the layout props, with the OSS site theme's link set in English: the header's section anchors (with `anchors`), Docs (with a book icon, when `docs` has pages), GitHub, & npm links; the footer's name, tagline, npm badges once the package is released, license, & the Project & Help groups, each link with an icon. Conduct & security links come from the project's own files first, then Allons-y Studio's policies; `oss: false` leaves them out. A project adds its page's own props, such as `title`, `docs`, & `ogImage`, after it. It never throws on missing data.
 
 ## Components
 
 | Component | Locked | What it does |
 | --- | --- | --- |
 | `oss-bar` | Yes | The ink banner, in the `banner` hook before the header: the studio's "Brought to you by" lockup, linked to the studio & cropped so it stays readable on a phone |
-| `oss-cta` | Yes | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio name signed in Yellowtail. The only place Allons-y Studio's contact address appears |
+| `oss-cta` | In the hook | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio wordmark (the name signed in Yellowtail, a magenta hyphen, & "Studio" in mono beside it, on one line) & the studio's contact address. The hook's copy is fixed. A page can place its own `oss-cta` with the `eyebrow`, `heading`, `body`, & `actions` slots, & `@accent` for a navy panel on a light page (cream on a dark one) |
 | `oss-credit` | Yes | The footer credit, in the `credit` hook: the studio's footer lockup (mark, "Brought to you by", & wordmark), linked to the studio, light or dark by the page's scheme |
-| `oss-head` | No | The `head` hook: the Instrument Sans & PT Mono preloads & the self-hosted `@font-face` rules, with a fallback matched to each font's metrics |
+| `oss-head` | No | The `head` hook: the Instrument Sans, PT Mono, & Yellowtail preloads (the call to action signs the studio name on every page) & the self-hosted `@font-face` rules, with a fallback matched to each font's metrics |
 
 The Allons-y Studio mark is inlined into `oss-cta`, marked decorative, when the package is packed, from the org's `.github` repository, so the package exports no asset folder for it. A packed install needs network access once, at pack time; set `OSS_ASSETS` to a local checkout's `assets` folder to pack offline.
 
@@ -104,7 +104,7 @@ The values follow the Allons-y Studio design system: ink, slate, latte, cream, &
 | `norn-sidebar-layout > div > article > h1` | A docs or package title in the mono face, under a short bar in the accent |
 | `norn-footer > footer` | A raised footer, led by the project name in the mono face |
 
-Yellowtail is kept for the studio name `oss-cta` signs. The call to action is a raised panel with yellow as its one accent.
+Yellowtail is kept for the studio name `oss-cta` signs. The call to action is a raised panel with yellow as its one accent; the accent setting swaps the panel's scheme & keeps the yellow.
 
 The plugin also sets the theme color, `#33394e`, & `og:locale`, `en_US`, as prop defaults under the project's mapping.
 

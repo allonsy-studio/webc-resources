@@ -11,7 +11,7 @@
 ## Rules
 
 - **Never add the Norn plugin as well.** The OSS plugin adds it, and a second registration fails the build.
-- **`oss-bar`, `oss-cta`, `oss-credit` are locked.** A project file with one of those names fails the build. A project opts out of the whole studio layer with `"oss-docs": { "oss": false }` in `package.json`. Do not edit, copy, or hide them with CSS.
+- **`oss-bar`, `oss-cta`, `oss-credit` are locked in their hooks.** A project file with one of those names fails the build. A project opts out of the whole studio layer with `"oss-docs": { "oss": false }` in `package.json`. Do not edit, copy, or hide them with CSS. `oss-cta` placed by hand takes slots for its eyebrow, heading, body, and actions, and `@accent`; the `cta` hook always renders the default.
 - The brand lives in the `norn.oss` layer: `css/tokens.css` sets the brand tokens (ink, slate, latte, cream, and paper surfaces and text, magenta as the default accent, Instrument Sans and PT Mono) and `css/brand.css` styles the header, the hero (an uppercase eyebrow, an accent underline, the mark's four arcs), one bright per home page section, the docs title, and the raised footer with rules on the component tags. To change the look, override global tokens in the project's own stylesheet, such as `--norn-ui-accent` for the project's own accent. Components have no theme hooks.
 - Project-specific head markup goes through `fillHooks(config, { head: "…" })` from `@allons-y/webc-patterns/plugin`. The project's fills append after the theme's.
 - Item data uses `href`, `title`, `description` like every Norn layout. `ossProps` returns it that way, and the `docs` you pass in must too.
@@ -35,13 +35,21 @@ A bounded surface that holds content: a card, a card grid, a section, a hero.
 
 Tag: `<oss-cta>`.
 
-OSS call to action, at the foot of the page. Locked: its copy and actions are fixed, and it takes no slots. The one setting is the heading level. Closes the page body, above the footer: the `cta` hook places it last. The Allons-y Studio name is signed in the signature face, Yellowtail, which `oss-head` declares. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The one place Allons-y Studio's contact address appears. The mark is inlined from the org's assets by `scripts/inline-svg.js`.
+OSS call to action, at the foot of the page. Closes the page body, above the footer: the `cta` hook places it last with its default copy and actions. A page can also place it elsewhere and fill its slots with its own copy and links. The eyebrow is the Allons-y Studio wordmark in text: the name signed in the signature face, Yellowtail, which `oss-head` declares, its hyphen a slanted magenta bar, and "Studio" beside it on the same line, in the tracked mono face. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The mark is inlined from the org's assets by `scripts/inline-svg.js`.
 
 Props:
 
 - `level` (number, optional, default `2`, one of `2`, `3`, `4`): The heading level, to fit the page outline. Any other value gives the default.
+- `accent` (boolean, optional): Swaps the panel's scheme: navy on a light page, cream on a dark one. The yellow actions stay.
 
-Global tokens it reads: `--norn-ui-border-radius`, `--norn-surface-raised`, `--norn-text-base`, `--norn-space-s`, `--norn-space-m`, `--norn-space-l`, `--norn-space-xl`.
+Slots:
+
+- `eyebrow`: The line over the heading, signed in Yellowtail, as one element, such as `<p slot="eyebrow">Open source, by the studio</p>`. Falls back to the Allons-y Studio wordmark.
+- `heading`: The heading's text, as one element, such as `<span slot="heading">Work with us</span>`. The level setting picks the heading element around it. Falls back to the studio's call to action.
+- `body`: The text under the heading, as one element, such as `<p slot="body">…</p>`. Falls back to the studio's one-line pitch.
+- `actions`: The links, as list items in one `<template slot="actions" webc:nokeep>`, usually `norn-link-button`s. Falls back to the discovery call and the studio's email.
+
+Global tokens it reads: `--norn-ui-border-radius`, `--norn-surface-raised`, `--norn-text-base`, `--norn-text-muted`, `--norn-font-mono`, `--norn-space-s`, `--norn-space-m`, `--norn-space-l`, `--norn-space-xl`.
 
 ### Component components
 
@@ -67,4 +75,4 @@ The head and the foundation styles, with no body markup.
 
 Tag: `<oss-head>`.
 
-The OSS site head: the Instrument Sans and PT Mono preloads and the self-hosted `@font-face` rules for PT Mono, Instrument Sans, and Yellowtail, each with a fallback matched to its metrics. The OSS site plugin puts it in `norn-base`'s head hook, followed by the brand tokens from `css/tokens.css`. Call it elsewhere as `<meta webc:is="oss-head" webc:nokeep />`. The `@font-face` rules look for the fonts at `assets/fonts`, one level up from the bundle: the OSS site plugin copies the package's `fonts` folder there. The brand tokens it goes with, in `css/tokens.css` and the `norn.oss` layer, are below. The brand rules in `css/brand.css` follow them in the same layer, such as the hero's eyebrow, accent underline, and the mark's four arcs, and the raised footer led by the project name in the mono face. A project's unlayered CSS still wins over both.
+The OSS site head: the Instrument Sans, PT Mono, and Yellowtail preloads and the self-hosted `@font-face` rules for PT Mono, Instrument Sans, and Yellowtail, each with a fallback matched to its metrics. The OSS site plugin puts it in `norn-base`'s head hook, followed by the brand tokens from `css/tokens.css`. Call it elsewhere as `<meta webc:is="oss-head" webc:nokeep />`. The `@font-face` rules look for the fonts at `assets/fonts`, one level up from the bundle: the OSS site plugin copies the package's `fonts` folder there. The brand tokens it goes with, in `css/tokens.css` and the `norn.oss` layer, are below. The brand rules in `css/brand.css` follow them in the same layer, such as the hero's eyebrow, accent underline, and the mark's four arcs, and the raised footer led by the project name in the mono face. A project's unlayered CSS still wins over both.

@@ -26,7 +26,7 @@ export default function (config) {
 
 - `props` maps the project's own page data to the layout props. Without it, each layout prop is read from the same-named page data. It also runs against placeholder data, so it must not throw on missing data.
 - Other options: `layouts`, `components`, `exclude`, `strings`, `markdown`, `defaults`, `icons`. The README lists what each does.
-- The project is an ES module and needs Node 22 or later. `@11ty/eleventy` and `@11ty/eleventy-plugin-webc` are peer dependencies.
+- The project is an ES module and needs Node 24 or later. `@11ty/eleventy` and `@11ty/eleventy-plugin-webc` are peer dependencies.
 - For the Allons-y Studio brand, use `@allons-y/webc-oss-site` in place of this plugin. It adds this one.
 - Fail-fast rules the plugin enforces: a second plugin registration, a project layout or include named like a shipped layout, and a page that sets the reserved `norn` front matter key all fail the build.
 
@@ -531,7 +531,7 @@ Inline SVG icon from a small built-in set or the project's own, drawn in `curren
 
 Props:
 
-- `name` (string, required, one of `accessibility`, `arrow-end`, `arrow-start`, `book`, `caution`, `check`, `chevron-down`, `chevron-end`, `copy`, `desktop`, `error`, `external`, `fill`, `hash`, `important`, `info`, `link`, `loading`, `moon`, `phone`, `search`, `success`, `sun`, `system`, `tablet`, `tip`, `warning`): A project icon, or a built-in icon.
+- `name` (string, required, one of `accessibility`, `arrow-end`, `arrow-start`, `bug`, `book`, `caution`, `check`, `chevron-down`, `chevron-end`, `copy`, `desktop`, `github`, `error`, `external`, `fill`, `hash`, `heart`, `history`, `important`, `info`, `link`, `loading`, `moon`, `npm`, `phone`, `pull-request`, `search`, `shield`, `success`, `sun`, `system`, `tablet`, `tip`, `warning`): A project icon, or a built-in icon.
 - `size` (string, optional, one of `s`, `m`): `s`, the default, is --norn-ui-icon-s, which is 1em and follows the text. `m` is --norn-ui-icon-m, for an icon beside a heading or a title. Another value fails the build.
 
 Slots:
@@ -680,7 +680,7 @@ Props:
 - `touchIcon` (string, optional): A 180px PNG for home screens.
 - `logo` ({ src: string, alt?: string }, optional): The brand image, or its URL, in place of the name. The brand link renders only with a logo or a name.
 - `nav` ({ href: string, title: string, icon?: string }[], optional): The header links. `icon` names a `norn-icon`.
-- `footer` ({ name?: string, text?: string, license?: { name: string, url: string }, badges?: { href: string, src: string, alt: string, width?: number, height?: number }[], groups?: { heading: string, links: { href: string, title: string }[] }[], colophon?: string }, optional): The footer: the lead column (`name` falls back to the site name, `text` to the tagline), its badges and license, one navigation of grouped links, and a closing line.
+- `footer` ({ name?: string, text?: string, license?: { name: string, url: string }, badges?: { href: string, src: string, alt: string, width?: number, height?: number }[], groups?: { heading: string, links: { href: string, title: string, icon?: string }[] }[], colophon?: string }, optional): The footer: the lead column (`name` falls back to the site name, `text` to the tagline), its badges and license, one navigation of grouped links (`icon` names a `norn-icon`), and a closing line.
 
 Slots:
 
