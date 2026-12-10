@@ -168,8 +168,8 @@
 				& > span:last-child {
 					color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
 					font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-					font-size: 0.45em;
-					letter-spacing: 0.2em;
+					font-size: 0.8em;
+					letter-spacing: 0.12em;
 					text-transform: uppercase;
 				}
 			}
