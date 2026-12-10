@@ -74,7 +74,7 @@ For the npm badges in the footer, add `npmRelease` & `badgeColor` to the site da
 | Component | Locked | What it does |
 | --- | --- | --- |
 | `oss-bar` | Yes | The ink banner, in the `banner` hook before the header: the studio's "Brought to you by" lockup, linked to the studio & cropped so it stays readable on a phone |
-| `oss-cta` | In the hook | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio wordmark (the name signed in Yellowtail, a magenta hyphen, & "Studio" in mono under it) & the studio's contact address. The hook's copy is fixed. A page can place its own `oss-cta` with the `eyebrow`, `heading`, `body`, & `actions` slots, & `@accent` for a navy panel on a light page (cream on a dark one) |
+| `oss-cta` | In the hook | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio wordmark (the name signed in Yellowtail, a magenta hyphen, & "Studio" in mono beside it, on one line) & the studio's contact address. The hook's copy is fixed. A page can place its own `oss-cta` with the `eyebrow`, `heading`, `body`, & `actions` slots, & `@accent` for a navy panel on a light page (cream on a dark one) |
 | `oss-credit` | Yes | The footer credit, in the `credit` hook: the studio's footer lockup (mark, "Brought to you by", & wordmark), linked to the studio, light or dark by the page's scheme |
 | `oss-head` | No | The `head` hook: the Instrument Sans & PT Mono preloads & the self-hosted `@font-face` rules, with a fallback matched to each font's metrics |
 
