@@ -72,8 +72,8 @@ export function sharedChecks({ test, assert, getPages, getOutput }) {
 		}
 	});
 
-	test("the call to action signs the Allons-y Studio name", () => {
-		for (const html of Object.values(getPages())) assert.match(between(html, "<oss-cta>", "</oss-cta>"), /<div>\s*<p>Allons-y Studio<\/p>/);
+	test("the call to action leads with the Allons-y Studio wordmark", () => {
+		for (const html of Object.values(getPages())) assert.match(between(html, "<oss-cta>", "</oss-cta>"), /<div>\s*<p><span>Allons<span>-<\/span>y<\/span> <span>Studio<\/span><\/p>/);
 	});
 
 	test("the Allons-y Studio contact address appears only inside the call to action", () => {

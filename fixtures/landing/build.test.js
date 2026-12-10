@@ -76,6 +76,7 @@ describe("landing fixture with the OSS site layer", () => {
 			'<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">',
 			'<link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>',
 			'<link rel="preload" href="/assets/fonts/pt-mono.woff2" as="font" type="font/woff2" crossorigin>',
+			'<link rel="preload" href="/assets/fonts/yellowtail.woff2" as="font" type="font/woff2" crossorigin>',
 		]) {
 			assert.ok(head.includes(expected), expected);
 		}
