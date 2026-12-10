@@ -35,11 +35,7 @@ A bounded surface that holds content: a card, a card grid, a section, a hero.
 
 Tag: `<oss-cta>`.
 
-<<<<<<< ours
 OSS call to action, at the foot of the page. Closes the page body, above the footer: the `cta` hook places it last with its default copy and actions. A page can also place it elsewhere and fill its slots with its own copy and links. The Allons-y Studio name is signed in the signature face, Yellowtail, which `oss-head` declares. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The mark is inlined from the org's assets by `scripts/inline-svg.js`.
-=======
-OSS call to action, at the foot of the page. Closes the page body, above the footer: the `cta` hook places it last with its default copy and actions. A page can also place it elsewhere and fill its slots with its own copy and links. The eyebrow is the Allons-y Studio wordmark in text: the name signed in the signature face, Yellowtail, which `oss-head` declares, its hyphen a slanted magenta bar, and "Studio" beside it on the same line, in the tracked mono face. Its actions are `norn-link-button`s, colored by setting the global accent tokens on `oss-cta`. The mark is inlined from the org's assets by `scripts/inline-svg.js`.
->>>>>>> theirs
 
 Props:
 
