@@ -141,12 +141,36 @@
 				margin: 0;
 			}
 
-			/* The Allons-y Studio name is signed. */
+			/* The Allons-y Studio wordmark: the name signed, its hyphen a slanted magenta bar, and the mono, widely tracked "Studio" under it in muted text. */
 			& > section > div > p:first-child {
+				display: grid;
+				justify-items: start;
+				gap: 0.35rem;
 				font-family: var(--_signature);
-				font-size: 1.5em;
+				font-size: 1.75em;
 				font-weight: 400;
 				line-height: 1;
+
+				& > span:first-child > span {
+					display: inline-block;
+					inline-size: 0.3em;
+					block-size: 0.105em;
+					margin-inline: 0.04em 0.08em;
+					overflow: hidden;
+					border-radius: 0.0525em;
+					background: #c92c6b;
+					color: transparent;
+					vertical-align: 0.2em;
+					transform: skewX(-12deg);
+				}
+
+				& > span:last-child {
+					color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+					font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+					font-size: 0.4em;
+					letter-spacing: 0.85em;
+					text-transform: uppercase;
+				}
 			}
 
 			& > section > div > :is(h2, h3, h4) {
@@ -169,6 +193,7 @@
 				& > section {
 					--norn-text-base: light-dark(#fbf9f3, #33394e);
 					--norn-text-accent: light-dark(#ffd147, #7d5208);
+					--norn-text-muted: light-dark(#c2b1a6, #5e6273);
 					background: light-dark(#33394e, #efebdf);
 					color: var(--norn-text-base, light-dark(#16181d, #eceef3));
 				}
@@ -177,6 +202,13 @@
 			@container (max-width: 37.5rem) {
 				& > section {
 					grid-template-columns: minmax(0, 1fr);
+				}
+			}
+
+			@media (forced-colors: active) {
+				& > section > div > p:first-child > span:first-child > span {
+					forced-color-adjust: none;
+					background: CanvasText;
 				}
 			}
 
