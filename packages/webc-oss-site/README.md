@@ -76,7 +76,7 @@ For the npm badges in the footer, add `npmRelease` & `badgeColor` to the site da
 | `oss-bar` | Yes | The ink banner, in the `banner` hook before the header: the studio's "Brought to you by" lockup, linked to the studio & cropped so it stays readable on a phone |
 | `oss-cta` | In the hook | The call to action that closes `main`, in the `cta` hook, with the Allons-y Studio wordmark (the name signed in Yellowtail, a magenta hyphen, & "Studio" in mono beside it, on one line) & the studio's contact address. The hook's copy is fixed. A page can place its own `oss-cta` with the `eyebrow`, `heading`, `body`, & `actions` slots, & `@accent` for a navy panel on a light page (cream on a dark one) |
 | `oss-credit` | Yes | The footer credit, in the `credit` hook: the studio's footer lockup (mark, "Brought to you by", & wordmark), linked to the studio, light or dark by the page's scheme |
-| `oss-head` | No | The `head` hook: the Instrument Sans & PT Mono preloads & the self-hosted `@font-face` rules, with a fallback matched to each font's metrics |
+| `oss-head` | No | The `head` hook: the Instrument Sans, PT Mono, & Yellowtail preloads (the call to action signs the studio name on every page) & the self-hosted `@font-face` rules, with a fallback matched to each font's metrics |
 
 The Allons-y Studio mark is inlined into `oss-cta`, marked decorative, when the package is packed, from the org's `.github` repository, so the package exports no asset folder for it. A packed install needs network access once, at pack time; set `OSS_ASSETS` to a local checkout's `assets` folder to pack offline.
 
