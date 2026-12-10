@@ -152,6 +152,47 @@
 		}
 	}
 @layer norn.components {
+		norn-fact-list {
+			display: block;
+
+			& ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--norn-space-xs, 0.5rem) var(--norn-space-m, 1.25rem);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font-size: var(--norn-font-size-s, 0.875rem);
+
+				&[data-gap="s"] {
+					row-gap: var(--norn-space-s, 0.75rem);
+				}
+
+				&[data-gap="m"] {
+					row-gap: var(--norn-space-m, 1.25rem);
+				}
+
+				&[data-gap="l"] {
+					row-gap: var(--norn-space-l, 2rem);
+				}
+			}
+
+			& li {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--norn-space-2xs, 0.25rem);
+				max-inline-size: 100%;
+				line-height: 1.5;
+				overflow-wrap: anywhere;
+			}
+
+			& norn-icon {
+				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+			}
+		}
+	}
+@layer norn.components {
 		norn-copy-button {
 			display: inline-flex;
 			max-inline-size: 100%;
@@ -388,6 +429,7 @@
 @layer norn.components {
 		norn-hero {
 			display: block;
+			container: norn-hero / inline-size;
 
 			& > header {
 				--_width: var(--norn-layout-width, 64rem);
@@ -434,6 +476,58 @@
 				text-wrap: pretty;
 			}
 
+			/* The image slot: above the h1, at a capped size, while the hero is narrow. Without an image the wrapper takes no row. */
+			& > header > [data-media] {
+				justify-self: start;
+				inline-size: min(100%, 10rem);
+
+				&:not(:has(*)) {
+					display: none;
+				}
+
+				& > :is(img, picture, svg) {
+					display: block;
+					inline-size: 100%;
+					block-size: auto;
+				}
+
+				& > picture > img {
+					display: block;
+					inline-size: 100%;
+					block-size: auto;
+				}
+			}
+
+			/* Wide, with an image: the h1, lede, actions, and facts in the first column, the image beside them, and everything else, such as a code block, across both. */
+			@container norn-hero (width >= 52rem) {
+				& > header:has(> [data-media] > *) {
+					grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem);
+					column-gap: var(--norn-space-xl, 4rem);
+
+					& > *,
+					&::before,
+					&::after {
+						grid-column: 1 / -1;
+					}
+
+					& > :is(h1, p, nav, norn-fact-list) {
+						grid-column: 1;
+					}
+
+					& > [data-media] {
+						grid-column: 2;
+						grid-row: 1 / span 3;
+						align-self: center;
+						justify-self: center;
+						inline-size: 100%;
+					}
+
+					&:has(> norn-fact-list) > [data-media] {
+						grid-row-end: span 4;
+					}
+				}
+			}
+
 			& > header > nav ul {
 				display: flex;
 				flex-wrap: wrap;
@@ -444,7 +538,8 @@
 			}
 
 			@media print {
-				& > header > nav {
+				& > header > nav,
+				& > header > [data-media] {
 					display: none;
 				}
 

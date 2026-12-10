@@ -1,6 +1,7 @@
 @layer norn.components {
 		norn-hero {
 			display: block;
+			container: norn-hero / inline-size;
 
 			& > header {
 				--_width: var(--norn-layout-width, 64rem);
@@ -47,6 +48,58 @@
 				text-wrap: pretty;
 			}
 
+			/* The image slot: above the h1, at a capped size, while the hero is narrow. Without an image the wrapper takes no row. */
+			& > header > [data-media] {
+				justify-self: start;
+				inline-size: min(100%, 10rem);
+
+				&:not(:has(*)) {
+					display: none;
+				}
+
+				& > :is(img, picture, svg) {
+					display: block;
+					inline-size: 100%;
+					block-size: auto;
+				}
+
+				& > picture > img {
+					display: block;
+					inline-size: 100%;
+					block-size: auto;
+				}
+			}
+
+			/* Wide, with an image: the h1, lede, actions, and facts in the first column, the image beside them, and everything else, such as a code block, across both. */
+			@container norn-hero (width >= 52rem) {
+				& > header:has(> [data-media] > *) {
+					grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem);
+					column-gap: var(--norn-space-xl, 4rem);
+
+					& > *,
+					&::before,
+					&::after {
+						grid-column: 1 / -1;
+					}
+
+					& > :is(h1, p, nav, norn-fact-list) {
+						grid-column: 1;
+					}
+
+					& > [data-media] {
+						grid-column: 2;
+						grid-row: 1 / span 3;
+						align-self: center;
+						justify-self: center;
+						inline-size: 100%;
+					}
+
+					&:has(> norn-fact-list) > [data-media] {
+						grid-row-end: span 4;
+					}
+				}
+			}
+
 			& > header > nav ul {
 				display: flex;
 				flex-wrap: wrap;
@@ -57,7 +110,8 @@
 			}
 
 			@media print {
-				& > header > nav {
+				& > header > nav,
+				& > header > [data-media] {
 					display: none;
 				}
 

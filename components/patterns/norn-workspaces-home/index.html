@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>@layer norn.reset, norn.base, norn.layout, norn.components, norn.oss, norn.print;</style>
 <title>norn-workspaces-home: Norn</title>
-<meta name="description" content="A monorepo's home page: the hero with the install sample, then an index of the workspaces, titles in the mono face.">
+<meta name="description" content="A monorepo's home page: the hero, with an optional image beside its text and the install sample, then an index of the workspaces, titles in the mono face.">
 
 <meta name="color-scheme" content="light dark">
 
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="norn-workspaces-home: Norn">
-<meta property="og:description" content="A monorepo's home page: the hero with the install sample, then an index of the workspaces, titles in the mono face.">
+<meta property="og:description" content="A monorepo's home page: the hero, with an optional image beside its text and the install sample, then an index of the workspaces, titles in the mono face.">
 
 
 
@@ -44,7 +44,7 @@
 			</a>
 	<details>
 		<summary>Menu</summary>
-		<nav aria-labelledby="norn-header-webc-H0wCj"><span data-label="" id="norn-header-webc-H0wCj"><span>Preview</span></span>
+		<nav aria-labelledby="norn-header-webc-h2LV7"><span data-label="" id="norn-header-webc-h2LV7"><span>Preview</span></span>
 			
 			
 			<a href="/webc-resources/theme/">Theme</a>
@@ -232,7 +232,7 @@
 
 </preview-nav>
 			<main id="main" tabindex="-1"><h1>norn-workspaces-home</h1>
-<p class="lead">A monorepo's home page: the hero with the install sample, then an index of the workspaces, titles in the mono face. Extends <code>norn-base</code>. The page body follows the sections, in a section of its own, in <code>norn-rich-text</code>. Markdown is compiled once, as on <code>norn-docs</code>, and a page with no body renders no section. The install sample is a <code>norn-code-block</code>: highlighted with <code>@allons-y/webc-code-sample</code>, and a plain <code>&lt;pre&gt;&lt;code&gt;</code> without it. Its texts ("Get started", "Browse packages", "View on GitHub", "Packages") come from <code>componentStrings</code> under <code>norn-workspaces-home</code>, then English.</p>
+<p class="lead">A monorepo's home page: the hero, with an optional image beside its text and the install sample, then an index of the workspaces, titles in the mono face. Extends <code>norn-base</code>. The page body follows the sections, in a section of its own, in <code>norn-rich-text</code>. Markdown is compiled once, as on <code>norn-docs</code>, and a page with no body renders no section. The install sample is a <code>norn-code-block</code>: highlighted with <code>@allons-y/webc-code-sample</code>, and a plain <code>&lt;pre&gt;&lt;code&gt;</code> without it. Its texts ("Get started", "Browse packages", "View on GitHub", "Packages") come from <code>componentStrings</code> under <code>norn-workspaces-home</code>, then English.</p>
 <p class="meta">
 	<code>layout: norn-workspaces-home.webc</code>
 	a <span>template</span>, from
@@ -366,7 +366,7 @@
 title: Default
 order: 1
 layout: norn-workspaces-home.webc
----" data-strings="norn-code-block-webc-GBi9r" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+---" data-strings="norn-code-block-webc-4LM7k" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
 <svg viewBox="0 0 24 24" aria-hidden="true">
 	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
 </svg>
@@ -388,8 +388,175 @@ title: Default
 order: 1
 layout: norn-workspaces-home.webc
 ---</code></pre>
-	<span hidden="" id="norn-code-block-webc-GBi9r">
-		<span data-string="label" id="norn-code-block-webc-GBi9r-copy">Copy {name} to clipboard</span>
+	<span hidden="" id="norn-code-block-webc-4LM7k">
+		<span data-string="label" id="norn-code-block-webc-4LM7k-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">html code</span></span>
+</figure>
+
+
+</norn-code-block>
+		</details>
+	</div>
+<div class="story">
+		<preview-canvas><div data-js="">
+	<norn-segmented-control data-group="scheme">
+<fieldset data-icon-only="">
+	<legend><span>Color scheme</span></legend>
+	
+	
+		
+		<label title="Light"><input type="radio" value="light"><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true" data-size="m">
+	<path d="M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path>
+</svg>
+
+
+</norn-icon><span>Light</span></label>
+		<label title="System"><input type="radio" value="" checked=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true" data-size="m">
+	<path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0"></path>
+	<path d="M12 3a9 9 0 0 1 0 18z" data-fill=""></path>
+</svg>
+
+
+</norn-icon><span>System</span></label>
+		<label title="Dark"><input type="radio" value="dark"><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true" data-size="m">
+	<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+</svg>
+
+
+</norn-icon><span>Dark</span></label>
+	
+</fieldset>
+
+</norn-segmented-control>
+	<norn-segmented-control data-group="width">
+<fieldset data-icon-only="">
+	<legend><span>Width</span></legend>
+	
+	
+		
+		<label title="Fill"><input type="radio" value="" checked=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true" data-size="m">
+	<path d="M3 12h18M7 8l-4 4l4 4M17 8l4 4l-4 4"></path>
+</svg>
+
+
+</norn-icon><span>Fill</span></label>
+		<label title="Phone, 320px"><input type="radio" value="320px"><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true" data-size="m">
+	<path d="M7 2h10v20H7zM11 18h2"></path>
+</svg>
+
+
+</norn-icon><span>Phone, 320px</span></label>
+		<label title="Tablet, 768px"><input type="radio" value="768px"><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true" data-size="m">
+	<path d="M4 3h16v18H4zM11 18h2"></path>
+</svg>
+
+
+</norn-icon><span>Tablet, 768px</span></label>
+		<label title="Desktop, 1024px"><input type="radio" value="1024px"><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true" data-size="m">
+	<path d="M3 4h18v12H3zM8 20h8M12 16v4"></path>
+</svg>
+
+
+</norn-icon><span>Desktop, 1024px</span></label>
+	
+</fieldset>
+
+</norn-segmented-control>
+	<button type="button" data-action="axe" data-state="idle" data-axe="/webc-resources/assets/axe.min.js">
+		<norn-icon data-for="idle">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v.5M7.5 10l4.5 1l4.5-1M12 11v3M9.5 18l2.5-4l2.5 4"></path>
+</svg>
+
+
+</norn-icon>
+		<norn-icon data-for="running">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M21 12a9 9 0 1 1-9-9"></path>
+</svg>
+
+
+</norn-icon>
+		<norn-icon data-for="pass">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M8 12l3 3l5-6"></path>
+</svg>
+
+
+</norn-icon>
+		<norn-icon data-for="fail">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M15 9l-6 6M9 9l6 6"></path>
+</svg>
+
+
+</norn-icon>
+		Check accessibility
+	</button>
+</div>
+<div data-stage="">
+	<iframe src="/webc-resources/frames/patterns/norn-workspaces-home/hero-image/" title="With a hero image preview" loading="lazy"></iframe>
+</div>
+<p><a href="/webc-resources/frames/patterns/norn-workspaces-home/hero-image/">Open on its own</a></p>
+<div data-results="" role="status"></div>
+
+
+</preview-canvas>
+		<details>
+			<summary>Source</summary>
+			<norn-code-block>
+<figure>
+	
+	<norn-copy-button>
+<button type="button" hidden="" data-value="---
+title: With a hero image
+order: 2
+layout: norn-workspaces-home.webc
+project:
+  heroImage:
+    src: mascot.svg
+    width: 240
+    height: 200
+---" data-strings="norn-code-block-webc-9FUeb" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="html"><code>---
+title: With a hero image
+order: 2
+layout: norn-workspaces-home.webc
+project:
+  heroImage:
+    src: mascot.svg
+    width: 240
+    height: 200
+---</code></pre>
+	<span hidden="" id="norn-code-block-webc-9FUeb">
+		<span data-string="label" id="norn-code-block-webc-9FUeb-copy">Copy {name} to clipboard</span>
 		<span data-string="copy">Copy</span>
 		<span data-string="copied">Copied</span>
 		<span data-string="failed">Copy failed</span>
@@ -407,7 +574,7 @@ layout: norn-workspaces-home.webc
 	<h2>Props</h2>
 	<p>The plugin's <code>props</code> mapping sets them on each page, and the layout reads them as <code>$data.norn</code>.</p>
 	
-	<norn-simple-table class="spec"><span hidden="" id="norn-simple-table-webc-NI-av"></span>
+	<norn-simple-table class="spec"><span hidden="" id="norn-simple-table-webc-sWmJd"></span>
 <div>
 		<table>
 			<thead>
@@ -415,6 +582,11 @@ layout: norn-workspaces-home.webc
 			</thead>
 			<tbody>
 				<tr>
+					<th scope="row"><code>image</code></th>
+					<td data-label="Type"><code>{ src: string, alt?: string, width?: number, height?: number }</code></td>
+					<td>An image in the hero, such as the project's mascot: above the headline when narrow, beside the text when wide. Decorative unless it has an <code>alt</code>.</td>
+				</tr>
+<tr>
 					<th scope="row"><code>lede</code></th>
 					<td data-label="Type"><code>string</code></td>
 					<td>The hero paragraph. Falls back to the description.</td>
@@ -445,7 +617,7 @@ layout: norn-workspaces-home.webc
 
 
 	<h2>Slots</h2>
-	<norn-simple-table class="spec"><span hidden="" id="norn-simple-table-webc-AkRRC"></span>
+	<norn-simple-table class="spec"><span hidden="" id="norn-simple-table-webc-Cch42"></span>
 <div>
 		<table>
 			<thead>
