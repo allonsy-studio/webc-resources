@@ -39,9 +39,9 @@ test("oss-cta: a level outside 2 to 4 falls back to h2", async () => {
 	for (const level of ["1", "5", "6", "x"]) assert.match(await render(`@level="${level}"`), /<h2>Let's build/, level);
 });
 
-test("oss-cta: @variant=\"flipped\" flips the panel, and anything else gives the default", async () => {
-	assert.match(await render('@variant="flipped"'), /<oss-cta style="--_variant: flipped">/);
-	for (const attributes of ["", '@variant="dark"']) assert.match(await render(attributes), /<oss-cta><section>/, attributes);
+test("oss-cta: @accent turns the accent panel on, and false or no value leaves it off", async () => {
+	for (const attributes of ["@accent", '@accent="true"', ':@accent="true"']) assert.match(await render(attributes), /<oss-cta style="--_accent: on">/, attributes);
+	for (const attributes of ["", '@accent="false"', ':@accent="false"']) assert.match(await render(attributes), /<oss-cta><section>/, attributes);
 });
 
 test("oss-cta: the default copy and actions fill the slots when none are passed", async () => {
