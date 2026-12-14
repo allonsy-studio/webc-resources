@@ -55,25 +55,8 @@
 		}
 	}
 
-	/* One bright per section on a home page, cycling cyan, orange, and yellow, as a short bar over a semibold, tightly tracked heading. */
+	/* A home page section heading: semibold and tightly tracked. */
 	norn-hero ~ section {
-		&:has(> h2, > norn-heading-anchor > h2)::before {
-			content: "";
-			justify-self: start;
-			inline-size: 3rem;
-			block-size: 6px;
-			border-radius: 3px;
-			background: #7bd1e6;
-		}
-
-		&:nth-of-type(3n - 1)::before {
-			background: #ff9a56;
-		}
-
-		&:nth-of-type(3n)::before {
-			background: light-dark(#ffd36c, #ffc53d);
-		}
-
 		& > h2,
 		& > norn-heading-anchor > h2 {
 			font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
@@ -109,7 +92,6 @@
 
 	@media print {
 		norn-hero > header::after,
-		norn-hero ~ section::before,
 		norn-sidebar-layout > div > article > h1::before {
 			display: none;
 		}
