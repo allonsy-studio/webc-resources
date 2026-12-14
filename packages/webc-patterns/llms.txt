@@ -177,7 +177,7 @@ Global tokens it reads: `--norn-ui-border-color`, `--norn-text-base`, `--norn-te
 
 Tag: `<norn-header>`.
 
-Site header: the brand link, then the primary navigation. Pass the brand as one element in the `brand` slot, such as `<a slot="brand" rel="home" href="/">Name</a>`, holding text or an `<img>` logo with alt text. A logo is 2rem tall, or the height `logo-height` gives. The default slot holds the navigation links, each an `<a>` that may start with a `norn-icon`. Without links there is no navigation landmark. The links are quiet until the pointer or focus is on one, and the one marked `aria-current` has the text color and a 2px accent line. When the header is narrower than 40rem, the links fold into a closed `<details>` at the end of the brand's row, under the `summary` text, and the open menu lists them full width. A browser without `::details-content` always shows the control.
+Site header: the brand link, then the primary navigation. Pass the brand as one element in the `brand` slot, such as `<a slot="brand" rel="home" href="/">Name</a>`, holding text or an `<img>` logo with alt text. A logo is 2rem tall, or the height `logo-height` gives. The default slot holds the navigation links, each an `<a>` that may start with a `norn-icon`. Without links there is no navigation landmark. A link to another site (an `http:`, `https:`, or `//` address) follows the site's own after a hairline, and may end with `<norn-icon @name="external">`, which the layouts add. The links are quiet until the pointer or focus is on one, and the one marked `aria-current` has the text color and a 2px accent line. When the header is narrower than 40rem, the links fold into a closed `<details>` at the end of the brand's row, under the `summary` text, and the open menu lists them full width. A browser without `::details-content` always shows the control.
 
 Props:
 
@@ -190,7 +190,7 @@ Slots:
 - `summary`: The text of the control that opens the links on a narrow header, as one element. Falls back to the site's `componentStrings`, then "Menu".
 - `default`: The navigation links.
 
-Global tokens it reads: `--norn-ui-radius-s`, `--norn-ui-focus-offset`, `--norn-ui-state-hover`, `--norn-ui-state-press`, `--norn-ui-motion-duration`, `--norn-ui-motion-easing`, `--norn-ui-control-height`, `--norn-surface-raised`, `--norn-text-base`, `--norn-text-muted`, `--norn-text-accent`, `--norn-font-heading`, `--norn-font-size-m`, `--norn-font-size-l`, `--norn-space-2xs`, `--norn-space-xs`, `--norn-space-s`, `--norn-space-m`.
+Global tokens it reads: `--norn-ui-border-color`, `--norn-ui-radius-s`, `--norn-ui-focus-offset`, `--norn-ui-state-hover`, `--norn-ui-state-press`, `--norn-ui-motion-duration`, `--norn-ui-motion-easing`, `--norn-ui-control-height`, `--norn-surface-raised`, `--norn-text-base`, `--norn-text-muted`, `--norn-text-accent`, `--norn-font-heading`, `--norn-font-size-m`, `--norn-font-size-l`, `--norn-space-2xs`, `--norn-space-xs`, `--norn-space-s`, `--norn-space-m`.
 
 #### norn-pager
 
