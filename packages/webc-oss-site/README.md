@@ -100,7 +100,7 @@ The values follow the Allons-y Studio design system: ink, slate, latte, cream, &
 | --- | --- |
 | `norn-header > header` | A paper header on a latte hairline, the project name in the mono face |
 | `norn-hero > header` | The project name as the uppercase eyebrow, the tagline as the headline under an accent underline, & the mark's four arcs below |
-| `norn-hero ~ section` | One bright per home page section, cycling cyan, orange, & yellow, as a short bar over a semibold heading |
+| `norn-hero ~ section` | A semibold, tightly tracked heading on each home page section |
 | `norn-sidebar-layout > div > article > h1` | A docs or package title in the mono face, under a short bar in the accent |
 | `norn-footer > footer` | A raised footer, led by the project name in the mono face |
 
