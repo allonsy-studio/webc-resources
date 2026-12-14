@@ -1,5 +1,11 @@
 # @allons-y/webc-patterns
 
+## 0.1.0-beta.8
+
+### Minor Changes
+
+-   norn-header sets links to other sites apart from the site's own. A hairline divides the first external link from the internal ones, and norn-base adds the external icon to each external header link. (📝 [#50](https://github.com/allonsy-studio/webc-resources/pull/50)) — thanks [@castastrophe](https://github.com/castastrophe)!
+
 ## 0.1.0-beta.7
 
 ### Minor Changes

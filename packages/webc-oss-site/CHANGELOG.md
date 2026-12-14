@@ -1,5 +1,11 @@
 # @allons-y/webc-oss-site
 
+## 0.1.0-beta.9
+
+### Patch Changes
+
+-   Drop the short colored bar over each home page section heading. (📝 [#49](https://github.com/allonsy-studio/webc-resources/pull/49)) — thanks [@castastrophe](https://github.com/castastrophe)!
+
 ## 0.1.0-beta.8
 
 ### Minor Changes
