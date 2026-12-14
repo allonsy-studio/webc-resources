@@ -342,6 +342,144 @@
 		}
 	}
 @layer norn.components {
+		norn-heading-anchor {
+			display: block;
+
+			& > :is(h2, h3, h4, h5, h6) {
+				margin: 0;
+				scroll-margin-block-start: var(--norn-space-m, 1.25rem);
+
+				&::before {
+					content: "#" / "";
+					margin-inline-end: var(--norn-space-2xs, 0.25rem);
+					color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				}
+			}
+
+			/* At least 24px tall, the WCAG 2.2 target size, even for a short heading. */
+			& a {
+				display: inline-block;
+				min-block-size: 1.5rem;
+				color: inherit;
+				text-decoration: none;
+				text-underline-offset: 0.1em;
+
+				&:is(:hover, :focus-visible) {
+					text-decoration: underline;
+				}
+			}
+
+			/* The page's margin is at least 1rem on a narrow screen and wider past the content width, so the mark hangs only where the margin holds it: 1.15ch is under 20px for a second-level heading. */
+			@media (hover: hover) and (min-width: 70rem) {
+				& > :is(h2, h3, h4, h5, h6)::before {
+					display: inline-block;
+					inline-size: 1ch;
+					margin-inline: -1.15ch 0.15ch;
+					opacity: 0;
+				}
+
+				& > :is(h2, h3, h4, h5, h6):is(:hover, :focus-within)::before {
+					opacity: 1;
+				}
+			}
+
+			@media (hover: hover) and (min-width: 70rem) and (prefers-reduced-motion: no-preference) {
+				& > :is(h2, h3, h4, h5, h6)::before {
+					transition: opacity var(--norn-ui-motion-duration, 150ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+				}
+			}
+		}
+	}
+@layer norn.components {
+		norn-simple-table {
+			display: block;
+			min-inline-size: 0;
+
+			/* Shadows at the edges that have more to scroll to: the first two are the page's color and scroll with the content, so they cover the shadows underneath until the content has moved. */
+			& > div:first-of-type {
+				--_bg: var(--norn-surface-base, light-dark(#ffffff, #101216));
+				--_shadow: color-mix(in oklab, var(--norn-text-base, light-dark(#16181d, #eceef3)) 18%, transparent);
+				overflow-x: auto;
+				background:
+					linear-gradient(to right, var(--_bg) 30%, transparent) local 0 0 / 2rem 100% no-repeat,
+					linear-gradient(to left, var(--_bg) 30%, transparent) local 100% 0 / 2rem 100% no-repeat,
+					radial-gradient(farthest-side at 0 50%, var(--_shadow), transparent) scroll 0 0 / 0.75rem 100% no-repeat,
+					radial-gradient(farthest-side at 100% 50%, var(--_shadow), transparent) scroll 100% 0 / 0.75rem 100% no-repeat;
+			}
+
+			& > div > table {
+				min-inline-size: 100%;
+				border-collapse: collapse;
+				border-block-end: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+			}
+
+			& > div > table > caption {
+				padding-block-end: var(--norn-space-xs, 0.5rem);
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				text-align: start;
+			}
+
+			& > div > table :is(th, td) {
+				min-inline-size: 7rem;
+				padding: var(--norn-space-xs, 0.5rem) var(--norn-space-s, 0.75rem);
+				border-block-end: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+				text-align: start;
+				vertical-align: top;
+			}
+
+			/* The last column is usually the one with sentences, so it keeps room to wrap into rather than a column of words. */
+			& > div > table :is(th, td):last-child {
+				min-inline-size: 10rem;
+			}
+
+			/* Wrap between words only: a token split across lines reads as two. */
+			& > div > table :is(th, td, code) {
+				overflow-wrap: normal;
+				word-break: normal;
+			}
+
+			& > div > table code {
+				white-space: nowrap;
+			}
+
+			/* An even body row takes the raised surface, for a long table read across. */
+			& > div[data-striped] > table > tbody > tr:nth-child(even) {
+				background-color: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
+			}
+
+			/* A numeric column, named by its position, lines up at the end with figures of one width. */
+			& > div[data-numeric~="1"] > table :is(th, td):nth-child(1),
+			& > div[data-numeric~="2"] > table :is(th, td):nth-child(2),
+			& > div[data-numeric~="3"] > table :is(th, td):nth-child(3),
+			& > div[data-numeric~="4"] > table :is(th, td):nth-child(4),
+			& > div[data-numeric~="5"] > table :is(th, td):nth-child(5),
+			& > div[data-numeric~="6"] > table :is(th, td):nth-child(6),
+			& > div[data-numeric~="7"] > table :is(th, td):nth-child(7),
+			& > div[data-numeric~="8"] > table :is(th, td):nth-child(8) {
+				font-variant-numeric: tabular-nums;
+				text-align: end;
+			}
+
+			& > [data-note] {
+				margin: 0;
+				padding-block-start: var(--norn-space-xs, 0.5rem);
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font-size: var(--norn-font-size-s, 0.875rem);
+			}
+
+			& > [data-note]:empty {
+				display: none;
+			}
+
+			@media print {
+				& > div:first-of-type {
+					overflow: visible;
+					background: none;
+				}
+			}
+		}
+	}
+@layer norn.components {
 		norn-rich-text {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
@@ -817,6 +955,23 @@
 				}
 			}
 
+			/* Links to other sites follow the site's own, after a hairline before the first of them. */
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+				position: relative;
+
+				&::before {
+					content: "";
+					position: absolute;
+					inset-block: var(--norn-space-xs, 0.5rem);
+					inset-inline-start: calc(-0.5 * var(--norn-space-xs, 0.5rem) - 0.5px);
+					border-inline-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+				}
+			}
+
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]) > norn-icon:last-child {
+				font-size: 0.875em;
+			}
+
 			/* Narrow, the links fold into a control at the end of the brand's row. Open, they take the full width below it. */
 			@container (max-width: 40rem) {
 				& > header {
@@ -841,6 +996,15 @@
 
 				& > header > details > nav > a {
 					padding-inline: var(--norn-space-s, 0.75rem);
+				}
+
+				& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+					&::before {
+						inset-block: 0 auto;
+						inset-inline: 0;
+						border-inline-start: 0;
+						border-block-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+					}
 				}
 
 				& > header > details > summary {

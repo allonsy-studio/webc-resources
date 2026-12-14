@@ -1,166 +1,204 @@
 @layer norn.components {
-		norn-simple-table {
-			display: block;
-			min-inline-size: 0;
+		norn-card {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			block-size: 100%;
 
-			/* Shadows at the edges that have more to scroll to: the first two are the page's color and scroll with the content, so they cover the shadows underneath until the content has moved. */
-			& > div:first-of-type {
-				--_bg: var(--norn-surface-base, light-dark(#ffffff, #101216));
-				--_shadow: color-mix(in oklab, var(--norn-text-base, light-dark(#16181d, #eceef3)) 18%, transparent);
-				overflow-x: auto;
-				background:
-					linear-gradient(to right, var(--_bg) 30%, transparent) local 0 0 / 2rem 100% no-repeat,
-					linear-gradient(to left, var(--_bg) 30%, transparent) local 100% 0 / 2rem 100% no-repeat,
-					radial-gradient(farthest-side at 0 50%, var(--_shadow), transparent) scroll 0 0 / 0.75rem 100% no-repeat,
-					radial-gradient(farthest-side at 100% 50%, var(--_shadow), transparent) scroll 100% 0 / 0.75rem 100% no-repeat;
+			/* The article takes the rows the tag has. A norn-card-grid gives the tag three subgrid rows, one each for the heading, the body, and a footer, so they line up across a row. */
+			& > article {
+				--_state: 0%;
+				--_accent: initial;
+				box-sizing: border-box;
+				position: relative;
+				display: grid;
+				grid-row: 1 / -1;
+				grid-template-columns: minmax(0, 1fr);
+				grid-template-rows: inherit;
+				align-content: start;
+				row-gap: 0;
+				block-size: 100%;
+				padding: var(--norn-space-m, 1.25rem);
+				/* Without an accent the declaration is invalid, so there is no line and no space for one. */
+				border-block-start: 2px solid var(--_accent);
+				border-radius: var(--norn-ui-border-radius, 6px);
+				background-color: color-mix(in oklab, currentcolor var(--_state), var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932)));
+
+				/* A fourth child has no row to take, so a card with more than a heading, a body, and a footer lays out on its own. */
+				&:has(> :nth-child(4 of :not([data-media]:empty))) {
+					grid-template-rows: none;
+				}
+
+				&[data-accent="accent"] {
+					--_accent: var(--norn-ui-accent, #2346d4);
+				}
+
+				&[data-accent="info"] {
+					--_accent: var(--norn-status-info, light-dark(#1b4fc4, #8fb0ff));
+				}
+
+				&[data-accent="success"] {
+					--_accent: var(--norn-status-success, light-dark(#0b6b3a, #7ed6a1));
+				}
+
+				&[data-accent="warning"] {
+					--_accent: var(--norn-status-warning, light-dark(#9a4a00, #ffb36b));
+				}
+
+				&[data-accent="danger"] {
+					--_accent: var(--norn-status-danger, light-dark(#b42318, #ff8a80));
+				}
+
+				&:has(a:hover) {
+					--_state: var(--norn-ui-state-hover, 8%);
+				}
+
+				&:has(a:active) {
+					--_state: var(--norn-ui-state-press, 12%);
+				}
+
+				/* The ring goes around the card, not around the link text. */
+				&:has(a:focus-visible) {
+					outline: var(--norn-ui-focus-width, 2px) solid var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+					outline-offset: var(--norn-ui-focus-offset, 2px);
+				}
 			}
 
-			& > div > table {
-				min-inline-size: 100%;
-				border-collapse: collapse;
-				border-block-end: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
-			}
-
-			& > div > table > caption {
-				padding-block-end: var(--norn-space-xs, 0.5rem);
-				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
-				text-align: start;
-			}
-
-			& > div > table :is(th, td) {
-				min-inline-size: 7rem;
-				padding: var(--norn-space-xs, 0.5rem) var(--norn-space-s, 0.75rem);
-				border-block-end: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
-				text-align: start;
-				vertical-align: top;
-			}
-
-			/* The last column is usually the one with sentences, so it keeps room to wrap into rather than a column of words. */
-			& > div > table :is(th, td):last-child {
-				min-inline-size: 10rem;
-			}
-
-			/* Wrap between words only: a token split across lines reads as two. */
-			& > div > table :is(th, td, code) {
-				overflow-wrap: normal;
-				word-break: normal;
-			}
-
-			& > div > table code {
-				white-space: nowrap;
-			}
-
-			/* An even body row takes the raised surface, for a long table read across. */
-			& > div[data-striped] > table > tbody > tr:nth-child(even) {
-				background-color: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
-			}
-
-			/* A numeric column, named by its position, lines up at the end with figures of one width. */
-			& > div[data-numeric~="1"] > table :is(th, td):nth-child(1),
-			& > div[data-numeric~="2"] > table :is(th, td):nth-child(2),
-			& > div[data-numeric~="3"] > table :is(th, td):nth-child(3),
-			& > div[data-numeric~="4"] > table :is(th, td):nth-child(4),
-			& > div[data-numeric~="5"] > table :is(th, td):nth-child(5),
-			& > div[data-numeric~="6"] > table :is(th, td):nth-child(6),
-			& > div[data-numeric~="7"] > table :is(th, td):nth-child(7),
-			& > div[data-numeric~="8"] > table :is(th, td):nth-child(8) {
-				font-variant-numeric: tabular-nums;
-				text-align: end;
-			}
-
-			& > [data-note] {
+			& > article > * {
 				margin: 0;
-				padding-block-start: var(--norn-space-xs, 0.5rem);
-				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
-				font-size: var(--norn-font-size-s, 0.875rem);
 			}
 
-			& > [data-note]:empty {
+			& > article > :not(:last-child, :has(+ [data-media]:last-child)) {
+				margin-block-end: var(--norn-space-s, 0.75rem);
+			}
+
+			& > article > :is(h2, h3, h4, h5, h6),
+			& > article > norn-heading-anchor > :is(h2, h3, h4, h5, h6) {
+				font-family: var(--norn-font-heading, var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+				font-size: var(--norn-font-size-l, 1.25rem);
+				line-height: 1.15;
+				text-wrap: balance;
+			}
+
+			& > article > :is(h2, h3, h4, h5, h6) a,
+			& > article > norn-heading-anchor > :is(h2, h3, h4, h5, h6) a {
+				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+				text-decoration: none;
+				overflow-wrap: anywhere;
+
+				/* The link reaches over the whole card. */
+				&::after {
+					content: "";
+					position: absolute;
+					inset: 0;
+				}
+
+				&:hover {
+					text-decoration: underline;
+				}
+
+				&:focus-visible {
+					outline: none;
+				}
+			}
+
+			/* The image sits at the top, edge to edge. Its wrapper comes last in the source, so the heading stays the card's first content. */
+			& > article > [data-media] {
+				order: -1;
+				margin-block-start: calc(-1 * var(--norn-space-m, 1.25rem));
+				margin-inline: calc(-1 * var(--norn-space-m, 1.25rem));
+				margin-block-end: var(--norn-space-s, 0.75rem);
+				overflow: hidden;
+				border-start-start-radius: inherit;
+				border-start-end-radius: inherit;
+			}
+
+			& > article > [data-media]:empty {
 				display: none;
 			}
 
-			@media print {
-				& > div:first-of-type {
-					overflow: visible;
-					background: none;
+			& > article > [data-media] > :is(img, picture, svg, video) {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+				aspect-ratio: 16 / 9;
+				object-fit: cover;
+			}
+
+			& > article > p {
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				text-wrap: pretty;
+			}
+
+			& > article[data-title-face="mono"] > :is(h2, h3, h4, h5, h6),
+			& > article[data-title-face="mono"] > norn-heading-anchor > :is(h2, h3, h4, h5, h6) {
+				font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+				font-size: var(--norn-font-size-m, 1rem);
+				font-weight: 700;
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				& > article {
+					transition: background-color var(--norn-ui-motion-duration, 150ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1));
 				}
+			}
+
+			@media (forced-colors: active) {
+				& > article {
+					border: 1px solid CanvasText;
+				}
+			}
+
+			@media print {
+				break-inside: avoid;
 			}
 		}
 	}
 @layer norn.components {
-		preview-tokens {
-			display: grid;
-			gap: var(--norn-space-s);
+		norn-card-grid {
+			display: block;
+
+			& > ul {
+				--_gap: var(--norn-space-m, 1.25rem);
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_min, 17rem)), 1fr));
+				gap: var(--_gap);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			& > ul[data-gap="s"] {
+				--_gap: var(--norn-space-s, 0.75rem);
+			}
+
+			& > ul[data-gap="l"] {
+				--_gap: var(--norn-space-l, 2rem);
+			}
 		}
 
-		preview-tokens:not(:defined) [data-js] {
-			display: none;
-		}
+		/* Each card spans three rows, and its heading, body, and footer take one each, so they line up across a row. The rows have no gap, so a card with no footer leaves no blank space; the space between cards is a margin on each, taken back from the end of the list. */
+		@supports (grid-template-rows: subgrid) {
+			norn-card-grid {
+				& > ul {
+					row-gap: 0;
+					margin-block-end: calc(-1 * var(--_gap));
+				}
 
-		preview-tokens > p {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: var(--norn-space-s) var(--norn-space-m);
-			margin: 0;
-		}
+				& > ul > li {
+					display: grid;
+					grid-row: span 3;
+					grid-template-rows: subgrid;
+					margin-block-end: var(--_gap);
+				}
 
-		preview-tokens button {
-			padding: 0.25rem 0.6rem;
-			border: 1px solid var(--norn-ui-border-color);
-			border-radius: var(--norn-ui-border-radius);
-			background: var(--norn-surface-base);
-			color: var(--norn-text-base);
-			font: inherit;
-			cursor: pointer;
-		}
+				& > ul > li > * {
+					grid-row: 1 / -1;
+				}
 
-		preview-tokens input[type="text"] {
-			inline-size: 100%;
-			min-inline-size: 10rem;
-			padding: 0.2rem 0.5rem;
-			border: 1px solid var(--norn-ui-border-color);
-			border-radius: var(--norn-ui-border-radius);
-			background: var(--norn-surface-base);
-			color: var(--norn-text-base);
-			font: inherit;
-			font-family: var(--norn-font-mono);
-			font-size: 0.85rem;
-		}
-
-		preview-tokens [data-pair] {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: var(--norn-space-xs) var(--norn-space-s);
-		}
-
-		preview-tokens [data-pair] label {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.35rem;
-			font-size: 0.85rem;
-		}
-
-		preview-tokens input[type="color"] {
-			inline-size: 2.5rem;
-			block-size: 1.75rem;
-			padding: 0;
-		}
-
-		preview-tokens [data-pair] button {
-			padding: 0.15rem 0.6rem;
-			font-size: 0.85rem;
-		}
-
-		preview-tokens button:disabled {
-			opacity: 0.5;
-			cursor: default;
-		}
-
-		@media print {
-			preview-tokens [data-js] {
-				display: none;
+				/* A card lays its heading, body, and footer on the rows of its tag. */
+				& > ul > li > norn-card {
+					grid-template-rows: subgrid;
+				}
 			}
 		}
 	}
@@ -287,6 +325,23 @@
 				}
 			}
 
+			/* Links to other sites follow the site's own, after a hairline before the first of them. */
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+				position: relative;
+
+				&::before {
+					content: "";
+					position: absolute;
+					inset-block: var(--norn-space-xs, 0.5rem);
+					inset-inline-start: calc(-0.5 * var(--norn-space-xs, 0.5rem) - 0.5px);
+					border-inline-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+				}
+			}
+
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]) > norn-icon:last-child {
+				font-size: 0.875em;
+			}
+
 			/* Narrow, the links fold into a control at the end of the brand's row. Open, they take the full width below it. */
 			@container (max-width: 40rem) {
 				& > header {
@@ -311,6 +366,15 @@
 
 				& > header > details > nav > a {
 					padding-inline: var(--norn-space-s, 0.75rem);
+				}
+
+				& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+					&::before {
+						inset-block: 0 auto;
+						inset-inline: 0;
+						border-inline-start: 0;
+						border-block-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+					}
 				}
 
 				& > header > details > summary {

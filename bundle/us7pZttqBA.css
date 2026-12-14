@@ -152,47 +152,6 @@
 		}
 	}
 @layer norn.components {
-		norn-fact-list {
-			display: block;
-
-			& ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: var(--norn-space-xs, 0.5rem) var(--norn-space-m, 1.25rem);
-				margin: 0;
-				padding: 0;
-				list-style: none;
-				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
-				font-size: var(--norn-font-size-s, 0.875rem);
-
-				&[data-gap="s"] {
-					row-gap: var(--norn-space-s, 0.75rem);
-				}
-
-				&[data-gap="m"] {
-					row-gap: var(--norn-space-m, 1.25rem);
-				}
-
-				&[data-gap="l"] {
-					row-gap: var(--norn-space-l, 2rem);
-				}
-			}
-
-			& li {
-				display: inline-flex;
-				align-items: center;
-				gap: var(--norn-space-2xs, 0.25rem);
-				max-inline-size: 100%;
-				line-height: 1.5;
-				overflow-wrap: anywhere;
-			}
-
-			& norn-icon {
-				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
-			}
-		}
-	}
-@layer norn.components {
 		norn-copy-button {
 			display: inline-flex;
 			max-inline-size: 100%;
@@ -877,6 +836,23 @@
 				}
 			}
 
+			/* Links to other sites follow the site's own, after a hairline before the first of them. */
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+				position: relative;
+
+				&::before {
+					content: "";
+					position: absolute;
+					inset-block: var(--norn-space-xs, 0.5rem);
+					inset-inline-start: calc(-0.5 * var(--norn-space-xs, 0.5rem) - 0.5px);
+					border-inline-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+				}
+			}
+
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]) > norn-icon:last-child {
+				font-size: 0.875em;
+			}
+
 			/* Narrow, the links fold into a control at the end of the brand's row. Open, they take the full width below it. */
 			@container (max-width: 40rem) {
 				& > header {
@@ -901,6 +877,15 @@
 
 				& > header > details > nav > a {
 					padding-inline: var(--norn-space-s, 0.75rem);
+				}
+
+				& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+					&::before {
+						inset-block: 0 auto;
+						inset-inline: 0;
+						border-inline-start: 0;
+						border-block-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+					}
 				}
 
 				& > header > details > summary {

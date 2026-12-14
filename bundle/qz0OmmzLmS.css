@@ -652,89 +652,6 @@
 		}
 	}
 @layer norn.components {
-		preview-props {
-			display: block;
-			overflow-x: auto;
-		}
-
-		preview-props:not(:defined) :is(thead th:last-child, td:has([data-field])) {
-			display: none;
-		}
-
-		preview-props [data-col="type"] code {
-			overflow-wrap: normal;
-			white-space: nowrap;
-		}
-
-		preview-props th[scope="row"] {
-			font-weight: 400;
-		}
-
-		preview-props td[data-label="Default"] code {
-			overflow-wrap: anywhere;
-		}
-
-		preview-props th[scope="row"] code {
-			font-weight: 700;
-			white-space: nowrap;
-		}
-
-		preview-props :is(th, td) small {
-			display: block;
-			color: var(--norn-text-muted);
-		}
-
-		preview-props [data-field] {
-			display: flex;
-			align-items: center;
-			gap: var(--norn-space-xs);
-		}
-
-		preview-props input[type="text"] {
-			inline-size: 100%;
-			min-inline-size: 8rem;
-			padding: 0.25rem 0.5rem;
-			border: 1px solid var(--norn-ui-border-color);
-			border-radius: var(--norn-ui-border-radius);
-			background: var(--norn-surface-base);
-			color: var(--norn-text-base);
-			font-family: var(--norn-font-mono);
-			font-size: 0.85rem;
-		}
-
-		preview-props input[type="color"] {
-			inline-size: 2.5rem;
-			block-size: 1.75rem;
-			padding: 0;
-		}
-
-		preview-props button {
-			padding: 0.25rem 0.6rem;
-			border: 1px solid var(--norn-ui-border-color);
-			border-radius: var(--norn-ui-border-radius);
-			background: var(--norn-surface-base);
-			color: var(--norn-text-base);
-			font: inherit;
-			font-size: 0.85rem;
-			cursor: pointer;
-		}
-
-		preview-props button:disabled {
-			color: var(--norn-text-muted);
-			cursor: default;
-		}
-
-		@media (pointer: coarse) {
-			preview-props :is(button, input[type="text"]) {
-				min-block-size: 2.75rem;
-			}
-
-			preview-props input[type="color"] {
-				block-size: 2.75rem;
-			}
-		}
-	}
-@layer norn.components {
 		norn-skip-link {
 			display: block;
 
@@ -857,6 +774,23 @@
 				}
 			}
 
+			/* Links to other sites follow the site's own, after a hairline before the first of them. */
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+				position: relative;
+
+				&::before {
+					content: "";
+					position: absolute;
+					inset-block: var(--norn-space-xs, 0.5rem);
+					inset-inline-start: calc(-0.5 * var(--norn-space-xs, 0.5rem) - 0.5px);
+					border-inline-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+				}
+			}
+
+			& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]) > norn-icon:last-child {
+				font-size: 0.875em;
+			}
+
 			/* Narrow, the links fold into a control at the end of the brand's row. Open, they take the full width below it. */
 			@container (max-width: 40rem) {
 				& > header {
@@ -881,6 +815,15 @@
 
 				& > header > details > nav > a {
 					padding-inline: var(--norn-space-s, 0.75rem);
+				}
+
+				& > header > details > nav > a:is([href^="http:"], [href^="https:"], [href^="//"]):is(a:not(:is([href^="http:"], [href^="https:"], [href^="//"])) ~ *):not(a:is([href^="http:"], [href^="https:"], [href^="//"]) ~ *) {
+					&::before {
+						inset-block: 0 auto;
+						inset-inline: 0;
+						border-inline-start: 0;
+						border-block-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+					}
 				}
 
 				& > header > details > summary {
